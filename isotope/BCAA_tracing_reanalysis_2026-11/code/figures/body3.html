@@ -1,0 +1,97 @@
+<div class="wrap">
+<header>
+<h1>What BCAT1 knockdown actually removes</h1>
+<p class="lede">The same three-branch design, now shNT versus shBCAT1 in DIPGXIII. Read across the isoleucine lane and the result is a gradient: knockdown leaves the entry pool untouched and takes progressively more out of every step downstream.</p>
+<p class="meta">Batch 240911 · DIPGXIII K27M-shNT vs K27M-shBCAT1 · n = 5 per group · natural-abundance-corrected against the 240911 DIPGXIII unlabelled control · M+1 excluded as ¹⁵N-derived</p>
+</header>
+
+<section>
+<div class="mapframe">
+SVGHERE
+</div>
+<div class="legend" style="margin-top:12px">
+<span><i class="sw" style="background:var(--ile)"></i>shNT</span>
+<span><i class="sw hollow" style="border-color:var(--ile)"></i>shBCAT1</span>
+<span>large figure = shBCAT1 as % of shNT</span>
+<span><i class="sw" style="background:none;border-bottom:2px dashed var(--warn);height:0"></i>1.0% noise floor</span>
+<span>q values are Benjamini–Hochberg across all 11 nodes</span>
+</div>
+<p class="cap">Bars are mean molar enrichment of the skeleton isotopologue, error bars SD. Welch unequal-variance t-tests, BH-corrected across the eleven measured nodes; where q sits above 0.05 but the uncorrected p is informative, both are shown.</p>
+</section>
+
+<section>
+<h2>The gradient is the finding</h2>
+<p>Across the isoleucine branch, the fraction surviving knockdown falls monotonically with distance from the entry step: <strong>97% → 74% → 56% → 25%</strong>. Leucine shows the same shape, 101% → 66% → 44%. This is the single most useful thing in the knockdown dataset, for two reasons.</p>
+<div class="cards">
+<div class="card">
+<h3>It answers the obvious reviewer question</h3>
+<p>You will be asked how BCAT1 knockdown can reduce propionyl-CoA labelling without reducing the 2-methylbutyryl-CoA that feeds it. The gradient is the answer, and it is now measured rather than argued: the proximal ester is pinned near the tracer's own enrichment, so it cannot report a flux change, while every pool with a competing unlabelled input does.</p>
+</div>
+<div class="card">
+<h3>Valine proves the mechanism</h3>
+<p>The one proximal node that <em>does</em> fall on knockdown is valine's C4 ester (56%, p = 0.024). That is exactly what the explanation predicts: the C4 channel also carries straight-chain butyryl-CoA, so its enrichment reports the valine share and has room to move. The C5 channel is almost purely BCAA-derived and sits near the ceiling regardless of flux.</p>
+</div>
+<div class="card">
+<h3>It is internally consistent with the K27M arm</h3>
+<p>Knockdown lowers the succinyl÷propionyl conversion ratio (0.161 → 0.123, p = 0.072) in the same direction as K27M loss did (0.158 vs 0.069). Losing BCAT1 and losing H3K27M move the same quantity the same way, which is what the model requires.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Node-by-node values</h2>
+<div class="tbl">
+<table>
+<thead><tr><th>Branch</th><th>Node</th><th>Isotopologue</th><th>shNT</th><th>shBCAT1</th><th>% retained</th><th>p</th><th>q</th></tr></thead>
+<tbody>
+<tr><td>Isoleucine</td><td>C5-acyl-CoA (2-methylbutyryl)</td><td class="num">M+5</td><td class="num">33.18 ± 1.24</td><td class="num">32.05 ± 0.84</td><td class="num">97%</td><td class="num">0.133</td><td class="num">0.209</td></tr>
+<tr><td>Isoleucine</td><td>Propionyl-CoA</td><td class="num">M+3</td><td class="num">21.61 ± 1.77</td><td class="num">16.09 ± 0.83</td><td class="num">74%</td><td class="num">0.001</td><td class="num">0.003</td></tr>
+<tr><td>Isoleucine</td><td>Succinyl-CoA</td><td class="num">M+3</td><td class="num">3.49 ± 0.67</td><td class="num">1.97 ± 0.41</td><td class="num">56%</td><td class="num">0.004</td><td class="num">0.011</td></tr>
+<tr><td>Isoleucine</td><td>HMG-CoA cytosolic</td><td class="num">M+2</td><td class="num">2.49 ± 0.23</td><td class="num">0.63 ± 0.43</td><td class="num">25%</td><td class="num">0.0002</td><td class="num">0.001</td></tr>
+<tr><td>Valine</td><td>C4-acyl-CoA (isobutyryl)</td><td class="num">M+4</td><td class="num">6.18 ± 1.80</td><td class="num">3.45 ± 0.69</td><td class="num">56%</td><td class="num">0.024</td><td class="num">0.053</td></tr>
+<tr><td>Valine</td><td>Propionyl-CoA</td><td class="num">M+3</td><td class="num">0.65 ± 0.15</td><td class="num">0.68 ± 0.49</td><td class="num">n.d.</td><td class="num">0.886</td><td class="num">0.886</td></tr>
+<tr><td>Valine</td><td>Succinyl-CoA</td><td class="num">M+3</td><td class="num">0.27 ± 0.25</td><td class="num">0.18 ± 0.22</td><td class="num">n.d.</td><td class="num">0.555</td><td class="num">0.678</td></tr>
+<tr><td>Leucine</td><td>C5-acyl-CoA (isovaleryl)</td><td class="num">M+5</td><td class="num">24.13 ± 1.46</td><td class="num">24.45 ± 2.87</td><td class="num">101%</td><td class="num">0.830</td><td class="num">0.886</td></tr>
+<tr><td>Leucine</td><td>HMG-CoA mitochondrial</td><td class="num">M+5</td><td class="num">0.00 ± 0.00</td><td class="num">0.03 ± 0.04</td><td class="num">n.d.</td><td class="num">0.242</td><td class="num">0.332</td></tr>
+<tr><td>Leucine</td><td>3HB-CoA</td><td class="num">M+3</td><td class="num">6.34 ± 1.54</td><td class="num">4.17 ± 1.54</td><td class="num">66%</td><td class="num">0.056</td><td class="num">0.103</td></tr>
+<tr><td>Leucine</td><td>HMG-CoA cytosolic</td><td class="num">M+2</td><td class="num">5.00 ± 0.50</td><td class="num">2.19 ± 0.69</td><td class="num">44%</td><td class="num">0.0003</td><td class="num">0.001</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>How this reads against the K27M comparison</h2>
+<p>The two perturbations agree where they should and differ where the biology says they should.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Node</th><th>K27M → KO</th><th>shNT → shBCAT1</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>C5-acyl-CoA (Ile)</td><td class="num">flat (1.00–1.15×)</td><td class="num">flat (97%)</td><td>both perturbations leave the entry pool pinned at the tracer ceiling</td></tr>
+<tr><td>Propionyl-CoA M+3</td><td class="num">down 1.38–4.12×</td><td class="num">down to 74%</td><td>concordant; knockdown is the milder perturbation, as expected</td></tr>
+<tr><td>Succinyl-CoA M+3</td><td class="num">down 2.70–5.70×</td><td class="num">down to 56%</td><td>concordant, and proportionally larger than propionyl in both</td></tr>
+<tr><td>succinyl ÷ propionyl</td><td class="num">0.158 → 0.069</td><td class="num">0.161 → 0.123</td><td>same direction; knockdown effect smaller and only trend-level</td></tr>
+<tr><td>Valine C4 entry</td><td class="num">up 2.2× in KO</td><td class="num">down to 56%</td><td><strong>opposite signs</strong> — see caveat below</td></tr>
+<tr><td>HMG-CoA cytosolic (Leu)</td><td class="num">down 1.94×</td><td class="num">down to 44%</td><td>concordant</td></tr>
+</tbody>
+</table>
+</div>
+<p class="warnbox"><strong>The one discordance worth thinking about.</strong> Valine entry goes <em>up</em> when H3K27M is removed (isobutyryl M+4 16.6% in KO vs 7.5% in K27M) but <em>down</em> when BCAT1 is knocked down (6.18% → 3.45%). Those are not contradictory — BCAT1 is required for valine transamination in both genotypes, while H3K27M appears to suppress valine entry relative to isoleucine — but a reviewer will notice, so it is better stated than left for them to find. The simplest framing: BCAT1 gates entry for all three BCAAs, and H3K27M biases which of them gets used.</p>
+</section>
+
+<section>
+<h2>What I would put in the figure</h2>
+<ul>
+<li><strong>The isoleucine lane alone is a publishable panel.</strong> Four nodes, two bars each, with the 97 / 74 / 56 / 25 percentages under them. It makes the flux argument in one picture and needs no narration.</li>
+<li><strong>Keep the valine and leucine lanes as a supplementary panel.</strong> They carry the specificity argument — that this is not a generic BCAA-catabolism effect — and the valine C4 result is what licenses the ceiling explanation.</li>
+<li><strong>Report q, not p, for the eleven-node family</strong>, and say so. Three nodes change status between them (valine C4, leucine 3HB-CoA, isoleucine C5), and a reviewer who recomputes will find that.</li>
+<li><strong>Do not claim significance for the conversion ratio here.</strong> At p = 0.072 it is a trend; its value is that it points the same way as the K27M comparison, where it was properly significant. Say that explicitly rather than over-reading this one.</li>
+<li><strong>State the knockdown efficiency in the legend.</strong> The gradient's interpretation depends on this being a partial knockdown; a reader needs the residual BCAT1 level to judge whether 74% at propionyl-CoA is a large or a small effect.</li>
+</ul>
+<p class="okbox">On the C5 channel: for this figure the question does not arise. Every value here is from 240911 DIPGXIII, corrected against that batch's own unlabelled control, which gives a textbook natural-abundance profile. With the Snyder group's agreement to use that control across lines, the earlier BT245 concern is resolved too — the remaining caveat sits only with the 240312 valeryl channel, where the contamination is in the samples as well as the control.</p>
+</section>
+
+<footer>
+<p class="meta">Values re-derived from raw AUC by non-negative least squares against the 240911 DIPGXIII unlabelled-control MID; this reproduces the lab-supplied enrichment to a median of 0.09 pp for the species where the sheet provides it. The C5 / valeryl channel is not computed in the 240911 sheet and was corrected here.</p>
+</footer>
+</div>

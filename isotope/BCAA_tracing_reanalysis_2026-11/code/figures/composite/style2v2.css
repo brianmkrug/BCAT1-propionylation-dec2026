@@ -1,0 +1,53 @@
+#figS2v2{--display:Arial,Helvetica,sans-serif;--body:Arial,Helvetica,sans-serif;--mono:Arial,Helvetica,sans-serif;--fk:#111111; --fm:#555555; --fl:#111111;
+    --k27m:#d1495b; --ko:#2e86ab; --ile:#D97706; --val:#7B2D8E; --leu:#1B7837; --grey:#8a8a8a}
+#figS2v2 .figbg{fill:#ffffff}
+#figS2v2 .palab{font-family:var(--display);font-size:19px;font-weight:700;fill:var(--fk)}
+#figS2v2 .sec{font-family:var(--display);font-size:15px;font-weight:600;fill:var(--fk)}
+#figS2v2 .secsub{font-family:var(--mono);font-size:11px;font-weight:400;fill:var(--fm)}
+#figS2v2 .credit{font-family:var(--body);font-size:10px;fill:var(--fm);font-style:italic}
+#figS2v2 .frame{fill:none;stroke:var(--fl);stroke-width:1}
+#figS2v2 .coldiv{stroke:var(--fl);stroke-width:.7;opacity:.45}
+#figS2v2 .aatitle{font-family:var(--display);font-size:16px;font-weight:700;text-anchor:middle}
+#figS2v2 .t-ile{fill:var(--ile)}
+#figS2v2 .t-val{fill:var(--val)}
+#figS2v2 .t-leu{fill:var(--leu)}
+#figS2v2 .aasub{font-family:var(--mono);font-size:10px;font-weight:400;fill:var(--fm)}
+#figS2v2 .bond{stroke:var(--fm);stroke-width:1.7}
+#figS2v2 .atom-ile{fill:var(--ile);stroke:var(--fl);stroke-width:.8}
+#figS2v2 .atom-val{fill:var(--val);stroke:var(--fl);stroke-width:.8}
+#figS2v2 .atom-leu{fill:var(--leu);stroke:var(--fl);stroke-width:.8}
+#figS2v2 .atom-co2{fill:var(--grey);stroke:var(--fl);stroke-width:.8}
+#figS2v2 .atom-open{fill:#ffffff;stroke:var(--fl);stroke-width:1.3}
+#figS2v2 .anum{font-family:var(--mono);font-size:7.5px;font-weight:600;text-anchor:middle}
+#figS2v2 .anum.on{fill:#ffffff}
+#figS2v2 .anum.off{fill:var(--fk)}
+#figS2v2 .coa{font-family:var(--mono);font-size:8.5px;fill:var(--fm);text-anchor:end}
+#figS2v2 .molname{font-family:var(--body);font-size:11.5px;font-weight:600;fill:var(--fk);text-anchor:middle}
+#figS2v2 .molsub{font-family:var(--mono);font-size:9.5px;fill:var(--fm);text-anchor:middle}
+#figS2v2 .parr{stroke:var(--fm);stroke-width:1.5;fill:none}
+#figS2v2 .parr.thin{stroke-width:1.1}
+#figS2v2 .ahead{fill:var(--fm)}
+#figS2v2 .penz{font-family:var(--body);font-size:10px;font-style:italic;fill:var(--fk)}
+#figS2v2 .penz2{font-family:var(--body);font-size:10.5px;font-style:italic;fill:var(--fm)}
+#figS2v2 .co2t{font-family:var(--mono);font-size:9.5px;fill:var(--fm);text-anchor:middle}
+#figS2v2 .co2n{font-family:var(--mono);font-size:8px;fill:var(--fm);text-anchor:middle}
+#figS2v2 .scissor{stroke:var(--fk);stroke-width:1.6;stroke-dasharray:3 2.5}
+#figS2v2 .ntitle{font-family:var(--body);font-size:12px;font-weight:600;fill:var(--fk);text-anchor:middle}
+#figS2v2 .niso{font-family:var(--mono);font-size:9.5px;fill:var(--fm);text-anchor:middle}
+#figS2v2 .bar-k{fill:var(--k27m);stroke:var(--fl);stroke-width:.9}
+#figS2v2 .bar-o{fill:var(--ko);stroke:var(--fl);stroke-width:.9}
+#figS2v2 .ebar{stroke:var(--fk);stroke-width:1}
+#figS2v2 .pt{fill:#ffffff;stroke:var(--fk);stroke-width:.85}
+#figS2v2 .tick{stroke:var(--fl);stroke-width:1}
+#figS2v2 .tlab{font-family:var(--mono);font-size:9.5px;fill:var(--fk);text-anchor:end}
+#figS2v2 .ylab{font-family:var(--body);font-size:11.5px;fill:var(--fk);text-anchor:middle}
+#figS2v2 .xlab{font-family:var(--mono);font-size:9px;fill:var(--fk);text-anchor:middle}
+#figS2v2 .glab{font-family:var(--body);font-size:10.5px;font-weight:600;fill:var(--fk);text-anchor:middle}
+#figS2v2 .pv{font-family:var(--body);font-size:9.5px;fill:var(--fk);text-anchor:middle}
+#figS2v2 .pv.ns{fill:var(--fm)}
+#figS2v2 .noise{stroke:var(--grey);stroke-width:1;stroke-dasharray:3 3}
+#figS2v2 .nd{font-family:var(--mono);font-size:9.5px;fill:var(--fm);text-anchor:middle}
+#figS2v2 .lgt{font-family:var(--body);font-size:10.5px;fill:var(--fk)}
+#figS2v2 .isob{font-family:var(--body);font-size:12px;font-weight:700;fill:var(--fk)}
+#figS2v2 .isorest{font-family:var(--mono);font-size:9.5px;font-weight:400;fill:var(--fm)}
+#figS2v2 .lane{font-family:var(--body);font-weight:700;font-size:15px}

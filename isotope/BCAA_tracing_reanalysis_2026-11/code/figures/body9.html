@@ -1,0 +1,79 @@
+<div class="wrap">
+<header>
+<h1>Figure 4B revisited</h1>
+<p class="lede">All nine detected CoA species in the batch-240911 leucine arm, K27M versus KO, normalised to the total CoA pool — and what that does to the fold changes you published.</p>
+<p class="meta">Batch 240911 · BT245 and DIPGXIII · [U-¹³C₆,¹⁵N]leucine, stem-cell medium · n = 5 per group · dots are individual replicates</p>
+</header>
+
+<section>
+<h2>First: Figure 4B reproduces exactly</h2>
+<p>Before changing anything I rebuilt your published panel from the raw workbook. <strong>All eighteen log2 fold changes match to four decimal places</strong> (r = 1.00000, maximum absolute difference 0.0000), and the p values match exactly once the test is Student's rather than Welch's.</p>
+<div class="okbox"><strong>Figure 4B is fully reconstructed:</strong> batch 240911, leucine-treated samples, stem-cell medium, K27M vs KO, n = 5 — values taken straight from the Sum(Peak Area) column with no normalisation, log2 of the ratio of group means, and a two-tailed <strong>Student's (equal-variance) t-test on linear values</strong>. This closes the gap left open in the August 2026 provenance audit, which recorded Figure 4B as not reconstructable.</div>
+<p class="warnbox">Worth noting for the Methods: Figure 4B uses Student's t-test, while Figures 4C, 4D, 4E and S4B all use Welch's. That inconsistency is currently undocumented. Welch would change seven of the eighteen −log10 p values by more than 0.25.</p>
+</section>
+
+<section>
+<h2>The two cell lines are in completely different situations</h2>
+<div class="cards">
+<div class="card">
+<h3>BT245 — loading is matched</h3>
+<p>Free CoASH is 0.943 KO/K27M (p = 0.40) and total CoA 1.049. The median log2FC across all nine species is <strong>+0.06</strong>, with 5 of 9 positive — a balanced panel. Normalisation shifts every species by the same small amount, +0.06 to +0.09, and changes no conclusion.</p>
+</div>
+<div class="card bad">
+<h3>DIPGXIII — loading is not</h3>
+<p>Free CoASH is 0.310 KO/K27M (p = 0.0001) and total CoA 0.391. The median log2FC is <strong>+1.51</strong>, with 7 of 9 species positive. Normalisation subtracts a near-constant −1.29 to −1.39 from every species, which is just log₂(0.391) — the whole column carries a global offset.</p>
+</div>
+<div class="card warn">
+<h3>CoASH is the tell</h3>
+<p>Figure 4B plots free CoASH itself at log2FC <strong>+1.69</strong> in DIPGXIII (−log10 p = 4.64). Free CoA is the standard loading proxy in this assay. A panel that reports the loading proxy as a 3.2-fold biological result is reporting the loading.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="mapframe">
+SVGHERE
+</div>
+<p class="cap">Top two blocks: normalised abundance, each species as a percentage of the total CoA pool measured in that sample (free CoASH plus the nine species shown). Bars are means, error bars SEM, dots are the five replicates; the figure under each pair is log2 fold change K27M/KO, green where significantly up, red where significantly down. Bottom block: each species' published Figure 4B value (hollow) joined to the same contrast after normalisation (filled, blue where p &lt; 0.05).</p>
+</section>
+
+<section>
+<h2>What survives, species by species</h2>
+<div class="tbl">
+<table>
+<thead><tr><th>Species</th><th colspan="2">BT245 log2FC</th><th colspan="2">DIPGXIII log2FC</th><th>Verdict</th></tr>
+<tr><th></th><th>Fig 4B</th><th>normalised</th><th>Fig 4B</th><th>normalised</th><th></th></tr></thead>
+<tbody>
+<tr><td><strong>Propionyl-CoA</strong></td><td class="num">+1.37 *</td><td class="num"><strong>+1.45 *</strong></td><td class="num">+2.16 *</td><td class="num"><strong>+0.82 *</strong></td><td><span class="pill g">up in both lines, both ways</span></td></tr>
+<tr><td>Succinyl-CoA</td><td class="num">+1.21 *</td><td class="num">+1.30 *</td><td class="num">+1.25 *</td><td class="num">−0.05</td><td><span class="pill y">BT245 only once normalised</span></td></tr>
+<tr><td>Malonyl-CoA</td><td class="num">−1.14 *</td><td class="num">−1.08 *</td><td class="num">+2.37 *</td><td class="num">+1.00 *</td><td><span class="pill y">significant but opposite by line</span></td></tr>
+<tr><td>Acetyl-CoA</td><td class="num">−0.20</td><td class="num">−0.13 *</td><td class="num">+1.75 *</td><td class="num">+0.40 *</td><td><span class="pill y">opposite by line</span></td></tr>
+<tr><td>3HMG-CoA</td><td class="num">−1.48 *</td><td class="num">−1.40 *</td><td class="num">+1.46 *</td><td class="num">+0.12</td><td><span class="pill y">DIPGXIII effect disappears</span></td></tr>
+<tr><td>Butyryl-CoA</td><td class="num">+0.89 *</td><td class="num">+0.95 *</td><td class="num">−0.05</td><td class="num">−1.43 *</td><td><span class="pill y">opposite by line</span></td></tr>
+<tr><td>Glutaryl-CoA</td><td class="num">+0.06</td><td class="num">+0.13 *</td><td class="num">−0.42 *</td><td class="num">−1.81 *</td><td><span class="pill y">opposite by line</span></td></tr>
+<tr><td>3HB-CoA</td><td class="num">−0.49</td><td class="num">−0.41</td><td class="num">+1.51 *</td><td class="num">+0.12</td><td><span class="pill y">DIPGXIII effect disappears</span></td></tr>
+<tr><td><em>CoASH</em></td><td class="num">+0.09</td><td class="num">+0.15 *</td><td class="num">+1.69 *</td><td class="num">+0.33 *</td><td><span class="pill r">loading proxy — see caveat</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="meta">* p &lt; 0.05. Normalised values use Welch's t-test on the per-sample percentage; Figure 4B values are as published.</p>
+<p class="okbox"><strong>Propionyl-CoA is the only species significantly elevated in K27M in both cell lines after normalisation</strong> (+1.45 in BT245, p &lt; 0.0001; +0.82 in DIPGXIII, p = 0.0001). Everything else is either line-specific, discordant in direction between the lines, or lost when the loading offset is removed. That is a <em>stronger</em> and more specific claim than the current panel supports, because the current DIPGXIII column shows seven of nine species rising together, which reads as a general increase rather than a propionyl-CoA-specific one.</p>
+</section>
+
+<section>
+<h2>What I would do with the figure</h2>
+<ul>
+<li><strong>Normalise, and say so.</strong> The DIPGXIII column as published is a global offset with biology on top of it; a reviewer who notices CoASH at +1.69 will ask. Reporting percentage of total CoA removes the issue and makes the propionyl-CoA result more specific rather than less.</li>
+<li><strong>Lead with propionyl-CoA as the only concordant species.</strong> "Propionyl-CoA was the only acyl-CoA significantly elevated in both H3K27M lines" is defensible after normalisation and is a sharper sentence than "most consistently elevated".</li>
+<li><strong>Drop succinyl-CoA from the K27M-elevated claim, or restrict it to BT245.</strong> Its DIPGXIII elevation (+1.25 published) goes to −0.05, p = 0.86.</li>
+<li><strong>Decide what to do about CoASH.</strong> Plotting it inside a composition is awkward since it is part of the denominator. Either show it separately as the loading check, or state in the legend that the normalisation is compositional and the nine values sum to 100%.</li>
+<li><strong>Harmonise the statistics.</strong> Student's in 4B and Welch's in 4C/4D/4E/S4B. Pick one — Welch's is the safer default at n = 5 — and state it once in the Methods.</li>
+<li><strong>Keep the enrichment data as the backbone of the claim.</strong> Isoleucine-derived propionyl-CoA M+3 is higher in K27M in 4 of 4 comparisons and is immune to loading, because enrichment is a within-species ratio. Abundance is corroboration.</li>
+</ul>
+<p class="warnbox">One caveat on the normalisation itself: dividing by total CoA makes the nine values compositional, so they are not independent — if one species rises as a share, others must fall. That is visible in the DIPGXIII panel, where butyryl- and glutaryl-CoA become significantly <em>down</em> largely because acetyl-, malonyl- and propionyl-CoA take a larger share. Per-species statements are still valid; statements about several species moving together are not.</p>
+</section>
+
+<footer>
+<p class="meta">Abundances are the workbook's Sum(Peak Area) values; total CoA is free CoASH plus the summed peak area of the eight acyl-CoA species shown, computed per sample. Valeryl-CoA is excluded throughout as a contaminated channel and is absent from Figure 4B. Replicate-level values in data/derived/fig4b_leu_abundances.csv; the published-versus-recomputed comparison in fig4b_comparison.csv.</p>
+</footer>
+</div>

@@ -1,0 +1,113 @@
+<div class="wrap">
+<header>
+<h1>Where each BCAA's carbon actually stops</h1>
+<p class="lede">Atom-resolved reading of the 24&nbsp;h [U-¹³C] Leu / Ile / Val acyl-CoA trace in DIPGXIII and BT245, re-corrected from the raw AUC export. The three tracers do not report three parallel pathways — they report one complete route, one truncated route, and one diverted route.</p>
+<p class="meta">Source: 240911_LuChao_Brian_BCAA_acylCoA_Trace (Snyder lab) · 225 samples × 70 isotopologue channels · percentages are natural-abundance-corrected MIDs, DIPGXIII K27M-shNT unless stated, n = 5</p>
+<div class="legend">
+<span><i class="dot d-ile"></i>isoleucine carbon</span>
+<span><i class="dot d-val"></i>valine carbon</span>
+<span><i class="dot d-leu"></i>leucine carbon</span>
+<span><i class="dot d-off"></i>unlabelled carbon</span>
+<span>numbers in circles = position in the parent amino acid</span>
+</div>
+</header>
+
+<section>
+<div class="mapframe">
+SVGHERE
+</div>
+<p class="cap">Dashed red box = a step the data say carries no measurable flux. Badges give the measured isotopologue; "expected" marks an isotopologue that the atom transitions require but the pool dilutes or the step does not produce.</p>
+</section>
+
+<section>
+<h2>Why 3 carbons and not 1</h2>
+<p>The number of labelled carbons in a product is set by where the carbon–carbon bond breaks, so each isotopologue is a fingerprint of a specific enzyme step. Nothing in BCAA catabolism transfers a single carbon, which is the key to reading your data.</p>
+<div class="cards">
+<div class="card">
+<h3><span class="pill ok">M+3</span>genuine propionyl-CoA</h3>
+<p>Only two reactions in the cell deliver an intact 3-carbon unit to propionyl-CoA: ACAT1 thiolysis of 2-methylacetoacetyl-CoA (isoleucine C2–C3–C6) and ALDH6A1 on MMSA (valine C3–C4–C4′). An M+3 means that bond was cut. Your isoleucine M+3 is 21.6% against a 50% ceiling (1:1 tracer dilution) — about 43% of the attainable maximum.</p>
+</div>
+<div class="card">
+<h3><span class="pill ok">M+3 → M+3</span>succinyl-CoA</h3>
+<p>PCC adds an <em>unlabelled</em> bicarbonate carbon and MMUT isomerises, so a labelled propionyl-CoA becomes a succinyl-CoA that is still M+3, never M+4. The succinyl M+3 / propionyl M+3 ratio (3.5% / 21.6% = 0.16) is therefore a clean read on how much of the newly made propionyl-CoA is committed to anaplerosis rather than retained.</p>
+</div>
+<div class="card flag">
+<h3><span class="pill unk">M+1</span>not a pathway</h3>
+<p>M+1 appears in every species at once with Leu (2.8–10.8%, CV 0.42) and Val (1.0–6.3%), including propionyl-CoA and glutaryl-CoA, which cannot receive one carbon from either amino acid by any route. A species-independent +1 is a label on the molecule's shared parts or a correction residual, not a flux. With Ile — the one tracer with neither ¹⁵N nor this pattern — M+1 stays at 0.3–1.8%.</p>
+</div>
+</div>
+<p style="margin-top:4px">Two candidates explain the Leu/Val M+1, and they are distinguishable in data you already have. First, <strong>¹⁵N on the CoA moiety</strong>: leucine is your only ¹⁵N-containing tracer, and ¹⁵N-leucine → ¹⁵N-glutamate → (PSAT1) ¹⁵N-serine → ¹⁵N-cysteine puts a heavy nitrogen in the cysteamine arm of newly made CoA, which stays on the [M−507+H]⁺ product ion that this assay quantifies. Second, <strong>¹³CO₂ fixation</strong> from BCKDH decarboxylation feeding PCC/ACC/pyruvate carboxylase. The ¹⁵N route predicts exactly what you see — uniform, species-blind, leucine-strongest — and the test is cheap: ¹³C₁ and ¹⁵N₁ differ by 6.3&nbsp;mDa, which the Frey/Snyder method resolves on the product ion at ≥50,000 resolving power. Ask the Snyder lab to re-extract the Leu-tracer M+1 at both exact masses. If the ¹⁵N mass carries it, every M+1 in the leucine panel drops out of the biology and your figure gets simpler.</p>
+<p class="warnbox">Practical consequence either way: do not interpret the Leu or Val M+1 values as BCAA carbon flux, and do not include them in any molar-enrichment sum you report as pathway contribution.</p>
+</section>
+
+<section>
+<h2>The channel artefact that explains your valeryl-CoA result</h2>
+<p>You noted that isoleucine labels valeryl-CoA heavily while valine labels none. That is not a flux difference — it is chain length. The first CoA ester downstream of BCKDH is a C5 for both isoleucine (2-methylbutyryl-CoA) and leucine (isovaleryl-CoA), but a C4 for valine (isobutyryl-CoA). These are structural isomers of the straight-chain standards, so they report in the straight-chain channels:</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Channel in the workbook</th><th>What actually elutes there from BCAA catabolism</th><th>Ile</th><th>Val</th><th>Leu</th></tr></thead>
+<tbody>
+<tr><td>Valeryl-CoA (C5) M+5</td><td>2-methylbutyryl-CoA (Ile) and isovaleryl-CoA (Leu)</td><td class="num">33.2%</td><td class="num">1.8%</td><td class="num">24.1%</td></tr>
+<tr><td>Butyryl-CoA (C4) M+4</td><td>isobutyryl-CoA (Val)</td><td class="num">0.0%</td><td class="num">6.2%</td><td class="num">0.0%</td></tr>
+<tr><td>3HMG-CoA M+5</td><td>mitochondrial HMG-CoA from leucine (MCC → AUH)</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.2%</td></tr>
+</tbody>
+</table>
+</div>
+<p>So valine's proximal CoA ester is present at a comparable 6.2% — it is simply sitting in the butyryl row. And leucine labels the C5 channel almost as strongly as isoleucine does, which is worth saying explicitly before a reviewer reads the panel as isoleucine-specific. Unless the chromatography separates these isomers, the C4 and C5 rows should be relabelled as "C4-acyl-CoA (incl. isobutyryl)" and "C5-acyl-CoA (incl. 2-methylbutyryl / isovaleryl)" in the figure and methods.</p>
+<p class="warnbox">The same logic means the proximal C5/C4 enrichments are poor flux reporters: these pools are small and turn over fast, so they sit near their isotopic ceiling (33% of a possible 50%) and barely move on BCAT1 knockdown (33.2% → 32.0%) even as propionyl-CoA M+3 falls 21.6% → 16.1%. Enrichment of a downstream pool with competing unlabelled inputs is what reports flux share; enrichment of a near-equilibrated proximal pool does not.</p>
+</section>
+
+<section>
+<h2>What this says about BCAA handling in your lines</h2>
+<p>The textbook expectation is that all three BCAAs are catabolised to completion: Ile → propionyl-CoA + acetyl-CoA, Val → propionyl-CoA, Leu → acetyl-CoA + acetoacetate, with propionyl-CoA from both Ile and Val entering the TCA cycle as succinyl-CoA. Your data show one of those three routes running and two breaking off early.</p>
+<div class="cards">
+<div class="card">
+<h3><span class="dot d-ile"></span>Isoleucine: complete, but retained</h3>
+<p>The full route runs to propionyl-CoA. What does <em>not</em> happen is bulk anaplerosis: only ~16% as much succinyl-CoA M+3 as propionyl-CoA M+3, and the paired acetyl unit is undetectable in the acetyl-CoA pool. Isoleucine carbon is being made into propionyl-CoA and kept there — which is the metabolic shape your H3K9pr model needs, and the opposite of a cell oxidising BCAAs for energy.</p>
+</div>
+<div class="card">
+<h3><span class="dot d-val"></span>Valine: truncated at MMSA</h3>
+<p>Carbon reaches 3-HIB/MMSA (C4-CoA M+4 = 6.2%) and then stops: propionyl-CoA M+3 0.6%, succinyl-CoA M+3 0.3%. The single step that bridges the gap is ALDH6A1, and your own cross-cohort scRNA-seq has ALDH6A1 as the most depleted BCAA gene in K27M progenitors (−0.64) with upstream HIBADH tracking BCAT1 at ρ&nbsp;0.72. The tracing and the transcriptome agree, from completely independent data.</p>
+</div>
+<div class="card">
+<h3><span class="dot d-leu"></span>Leucine: diverted to lipogenesis</h3>
+<p>Mitochondrial HMG-CoA M+5 is absent (0.2%), so the measured HMG-CoA is the cytosolic sterol-precursor pool, labelled M+2 at 5.0% — about 3.5× acetyl-CoA M+2, precisely the combinatorial expectation for an HMG built from three acetyl units. Leucine carbon is arriving in the cytosol as acetyl units for sterol and fatty-acid synthesis, with ketone-body recycling visible as 3HB-CoA M+3 (6.3%).</p>
+</div>
+</div>
+<p>Read together: these lines use BCAT1-initiated BCAA catabolism as a <strong>biosynthetic and acyl-donor pathway, not an oxidative one</strong>. Isoleucine supplies the propionyl-CoA pool, leucine supplies cytosolic acetyl units, and valine carbon is largely abandoned as 3-HIB. Both exits that remove BCAA carbon before oxidation — ketoacid efflux via MCT1 and 3-HIB secretion — are documented in glioma and muscle respectively, and both predict exactly this isotopologue pattern.</p>
+<p class="warnbox">One internal tension worth resolving before submission: the proximal C5 enrichment is BCAT1-independent (33.2% shNT vs 32.0% shBCAT1) while propionyl-CoA M+3 is not. A reviewer will ask how BCAT1 knockdown reduces the product without reducing the proximal intermediate. The saturation argument above is the answer, but it is stronger with a short time-course or a lower tracer:unlabelled ratio that pulls the C5 pool off its ceiling.</p>
+</section>
+
+<section>
+<h2>Has this been reported?</h2>
+<p>The isoleucine arm is established, including by the lab that ran your samples; the valine and leucine arms are where your data add something.</p>
+<ol class="refs">
+<li><strong>Isoleucine → propionyl-CoA, with acetyl-CoA and succinyl-CoA minor — already shown, same method, same lab.</strong> Trefely et&nbsp;al. 2021, <em>Mol Cell</em>: [U-¹³C]isoleucine labelled propionyl-CoA M3 to ~30–50% of the pool across three cancer lines under the same 1:1 tracer dilution, while contribution to acetyl-CoA was &lt;1% and to succinyl-CoA varied &lt;1–15%. Your DIPGXIII/BT245 values (21–30% propionyl M+3, acetyl ~1%, succinyl 3.5–9%) sit inside that range. Isoleucine was also identified there as the major source of <em>nuclear</em> propionyl-CoA and histone Kpr. <a href="https://doi.org/10.1016/j.molcel.2021.11.006">10.1016/j.molcel.2021.11.006</a></li>
+<li><strong>The three-tracer parallel design and its isotopologue logic.</strong> Crown, Antoniewicz et&nbsp;al. 2015, <em>PLoS One</em>: parallel [U-¹³C]valine, [U-¹³C]leucine and [U-¹³C]isoleucine in 3T3-L1 adipocytes with isotopomer spectral analysis, establishing BCAA contribution to odd- and even-chain fatty acids. The closest published precedent for your figure's structure. <a href="https://doi.org/10.1371/journal.pone.0145850">10.1371/journal.pone.0145850</a></li>
+<li><strong>Leucine/isoleucine carbon into lipogenic acetyl-CoA.</strong> Green et&nbsp;al. 2016, <em>Nat Chem Biol</em>: in differentiated adipocytes, leucine and isoleucine accounted for up to 30% of the lipogenic acetyl-CoA pool; B12 deficiency drove methylmalonate accumulation and odd-chain fatty acid synthesis. Direct precedent for your leucine → cytosolic HMG-CoA reading. <a href="https://doi.org/10.1038/nchembio.1961">10.1038/nchembio.1961</a></li>
+<li><strong>BCAA carbon into branched-chain fatty acids, and its absence in brain.</strong> Wallace et&nbsp;al. 2018, <em>Nat Chem Biol</em>: mmBCFAs are synthesised de novo from mitochondrial BCAA catabolism via CrAT and FASN, with highest flux in brown fat and these lipids "largely absent from liver and brain" — a useful contrast if you argue the DMG/OPC lineage reactivates a route the normal brain does not run. <a href="https://doi.org/10.1038/s41589-018-0132-2">10.1038/s41589-018-0132-2</a></li>
+<li><strong>Valine carbon leaving as 3-HIB — the published mechanism for your truncation.</strong> Jang et&nbsp;al. 2016, <em>Nat Med</em>: 3-hydroxyisobutyrate is secreted from muscle cells and acts as a paracrine regulator of endothelial fatty-acid transport. Establishes 3-HIB as a genuine exit point rather than an obligate intermediate. <a href="https://doi.org/10.1038/nm.4057">10.1038/nm.4057</a></li>
+<li><strong>Glioma exports BCAA carbon at the ketoacid stage.</strong> Silva et&nbsp;al. 2017, <em>EMBO Rep</em>: glioblastoma excrete large amounts of branched-chain ketoacids through MCT1, which sits close to BCAT1; tumour-associated macrophages re-aminate them. The second documented exit that predicts incomplete oxidation. <a href="https://doi.org/10.15252/embr.201744154">10.15252/embr.201744154</a></li>
+<li><strong>BCAT1 in glioma as a transaminase, with glutamate excretion.</strong> Tönjes et&nbsp;al. 2013, <em>Nat Med</em>: BCAT1 is expressed exclusively in IDH-wild-type glioma, and its suppression blocks glutamate excretion and reduces growth — BCAT1 framed around the nitrogen half-reaction, not carbon oxidation. <a href="https://doi.org/10.1038/nm.3217">10.1038/nm.3217</a></li>
+<li><strong>Tissue context, not genotype, decides whether BCAAs are oxidised.</strong> Mayers et&nbsp;al. 2016, <em>Science</em>: identically initiated NSCLC and PDAC use BCAAs differently, with NSCLC using them as a nitrogen source and incorporating them into protein. The precedent for arguing a lineage-specific BCAA fate. <a href="https://doi.org/10.1126/science.aaf5171">10.1126/science.aaf5171</a></li>
+<li><strong>Whole-body benchmark for the oxidative route you do not see.</strong> Neinast et&nbsp;al. 2019, <em>Cell Metab</em>: in vivo tracing shows most tissues rapidly oxidise BCAAs into the TCA cycle, pancreas drawing 20% of its TCA carbon from them. The quantitative contrast that makes your low succinyl-CoA M+3 a finding. <a href="https://doi.org/10.1016/j.cmet.2018.10.013">10.1016/j.cmet.2018.10.013</a></li>
+<li><strong>Propionyl-CoA availability controls histone propionylation.</strong> Kebede et&nbsp;al. 2017, <em>Nat Struct Mol Biol</em>: H3K14pr/bu are deposited by HATs, enriched at active promoters, and genome-wide acylation profiles are redefined by metabolic state, including on deletion of propionyl-CoA carboxylase. <a href="https://doi.org/10.1038/nsmb.3490">10.1038/nsmb.3490</a></li>
+<li><strong>The assay's own ¹³C/¹⁵N resolution claim.</strong> Frey et&nbsp;al. 2016, <em>Anal Bioanal Chem</em>: the LC-quadrupole/Orbitrap acyl-CoA method, which quantifies isotopologues on the [M−507+H]⁺ product ion and explicitly resolves ¹³C from ¹⁵N labels at high resolving power. This is what makes the M+1 test above possible. <a href="https://doi.org/10.1007/s00216-016-9448-5">10.1007/s00216-016-9448-5</a></li>
+</ol>
+<p><strong>What is not reported:</strong> no published work traces all three BCAAs into short-chain acyl-CoAs in H3K27M diffuse midline glioma, and a PubMed search returns nothing linking H3K27M/DMG to BCAA tracing at all. The specific combination that is new here is the <em>divergence</em>: isoleucine complete-but-retained, valine blocked at ALDH6A1, leucine routed to cytosolic acetyl — in an isogenic K27M/KO pair, with the valine block independently predicted by your own single-cell expression data.</p>
+<p class="warnbox">Reviewer risk to pre-empt: ALDH6A1 loss is itself a published epigenetic mechanism. Wang et&nbsp;al. 2026 (<em>Sci Adv</em>, 10.1126/sciadv.aeb2892) report ALDH6A1 loss → methylmalonate → KDM5C inhibition → H3K4me2 at invasion genes. Your valine data now independently support an ALDH6A1-insufficient state, which strengthens that competing mechanism as much as it does yours. An H3K4me2 CUT&amp;RUN, or a methylmalonate measurement in the same extracts, closes it off cheaply.</p>
+</section>
+
+<section>
+<h2>Three things the existing data can still answer</h2>
+<ol>
+<li><strong>Re-extract the leucine M+1 at both exact masses.</strong> ¹³C₁ vs ¹⁵N₁ on the product ion, 6.3&nbsp;mDa apart. Decides whether a whole row of your panel is biology or a CoA-moiety label. No new samples.</li>
+<li><strong>Relabel the C4 and C5 channels.</strong> As straight-chain names they invite a wrong reading of the valeryl-CoA panel, and the fix is a figure-and-methods edit, not an experiment.</li>
+<li><strong>Measure methylmalonate and 3-HIB in the extracts you have.</strong> Both are predicted to accumulate by the valine truncation, both are detectable in the Metabolon data, and together they convert "valine does not reach propionyl-CoA" from an absence into a positive observation.</li>
+</ol>
+</section>
+
+<footer>
+<p class="meta">Isotopologue distributions were re-derived independently of the workbook's hard-typed sheets: raw AUC from <code>Sheet1_1</code>, natural-abundance correction by non-negative least squares against the measured unlabelled-control MID per species, which reproduces the workbook's corrected percentages (propionyl-CoA M+3 21.6% vs 21.8% as typed). Literature retrieved from PubMed; DOIs link to the primary sources.</p>
+</footer>
+</div>

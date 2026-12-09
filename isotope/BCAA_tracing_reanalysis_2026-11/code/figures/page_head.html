@@ -1,0 +1,67 @@
+<title>BCAA Carbon Fates in DMG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column; the atom map scrolls sideways in its own frame on narrow screens */
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --fg:#1d2420; --muted:#5d6862; --line:#d5dbd7; --band:#eef1ee;
+  --ile:#2e86c1; --val:#7d3c98; --leu:#1e8449; --warn:#b9770e; --miss:#c0392b;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1b211e; --fg:#e4e9e6; --muted:#9aa59f; --line:#323b36; --band:#1a201d;
+  --ile:#5dade2; --val:#bb8fce; --leu:#52be80; --warn:#f0b041; --miss:#ec7063; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1b211e; --fg:#e4e9e6; --muted:#9aa59f; --line:#323b36; --band:#1a201d;
+  --ile:#5dade2; --val:#bb8fce; --leu:#52be80; --warn:#f0b041; --miss:#ec7063; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:grid;gap:36px}
+h1{font-family:var(--display);font-weight:650;font-size:2rem;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:650;font-size:1.3rem;margin:0 0 10px;text-wrap:balance}
+p{margin:0;max-width:72ch}
+.lede{color:var(--muted);margin-top:8px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em;margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.d-ile{background:var(--ile)}.d-val{background:var(--val)}.d-leu{background:var(--leu)}.d-off{border:1.5px solid var(--muted)}
+.mapframe{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.mapframe svg{display:block;min-width:1100px;width:100%;height:auto}
+svg .band{fill:var(--band)}
+svg .lane{font-family:var(--display);font-weight:650;font-size:17px;fill:var(--fg)}
+svg .lanesub{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+svg .mname{font-family:var(--body);font-weight:600;font-size:12.5px;fill:var(--fg)}
+svg .msub{font-family:var(--body);font-size:10.5px;fill:var(--muted)}
+svg .c-ile{fill:var(--ile)} svg .c-val{fill:var(--val)} svg .c-leu{fill:var(--leu)}
+svg .c-off{fill:var(--surface);stroke:var(--muted);stroke-width:1.3}
+svg .alab{font-family:var(--mono);font-size:9.5px;text-anchor:middle;fill:var(--muted)}
+svg .alab.on{fill:#fff;font-weight:500}
+svg .co2{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+svg .arr{stroke:var(--muted);stroke-width:1.3;fill:none}
+svg .ahead{fill:var(--muted)}
+svg .enz{font-family:var(--body);font-size:10.5px;fill:var(--muted);font-style:italic}
+svg .badge{font-family:var(--mono);font-size:11.5px;font-weight:500}
+svg .b-ile{fill:var(--ile)} svg .b-val{fill:var(--val)} svg .b-leu{fill:var(--leu)}
+svg .b-exp{fill:var(--warn)} svg .b-miss{fill:var(--miss)}
+svg .note{font-family:var(--body);font-size:11px;fill:var(--muted)}
+svg .note.strong{fill:var(--miss);font-weight:600}
+svg .block{fill:none;stroke:var(--miss);stroke-width:1.6;stroke-dasharray:5 3}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card h3{margin:0;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card p{font-size:14px}
+.card.flag{border-color:var(--warn)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:720px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.ok{color:var(--leu)}.no{color:var(--miss)}.unk{color:var(--warn)}
+ol,ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:78ch}
+.refs li{font-size:14px}
+a{color:var(--ile)}
+code{font-family:var(--mono);font-size:.9em}
+</style>

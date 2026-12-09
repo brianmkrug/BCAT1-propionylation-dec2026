@@ -1,0 +1,85 @@
+<div class="wrap">
+<header>
+<h1>Normalising to the CoA pool</h1>
+<p class="lede">Short answer: yes, it is appropriate here — with one refinement and one warning. Use total CoA rather than free CoASH, and be ready for the result, because in HPLM it reverses the direction of the propionyl-CoA comparison.</p>
+<p class="meta">Batch 240911 · DIPGXIII K27M-HPLM vs KO-HPLM · isoleucine tracer arm · n = 5 per group · valeryl-CoA excluded</p>
+</header>
+
+<section>
+<h2>Is CoASH a fair denominator?</h2>
+<p>The worry with any endogenous denominator is circularity: if the thing you divide by is itself changed by the biology, you manufacture or erase effects. For free CoA the specific risk is pool <em>acylation</em> — if K27M cells keep more of their CoA acylated, free CoASH falls without any change in cell number, and dividing by it inflates every acyl-CoA.</p>
+<p>That is testable, and it passes. Free CoASH is <strong>3.50% of total measured CoA in K27M and 3.27% in KO (p = 0.28)</strong> — the acylation state of the pool does not differ between genotypes, so here CoASH is tracking material, not metabolism. The three candidate denominators agree closely: free CoASH gives KO/K27M = 0.35, summed acyl-CoA 0.37, total CoA 0.37.</p>
+<div class="cards">
+<div class="card">
+<h3>Use total CoA, not free CoASH</h3>
+<p>Total CoA (free + all acylated) is invariant to redistribution between the two forms, so it stays a valid denominator even when acylation <em>does</em> shift. Here the two agree, so the choice barely matters — but total CoA is the safer default and costs nothing.</p>
+</div>
+<div class="card">
+<h3>A donut needs no denominator at all</h3>
+<p>If you plot each species as a percentage of the total, the chart is already self-normalising — dividing by CoASH first and then taking percentages is redundant. The two routes converge: ÷CoASH gives propionyl KO/K27M = 1.45, ÷total CoA 1.34, percent-of-pool 1.34.</p>
+</div>
+<div class="card">
+<h3>What it still cannot do</h3>
+<p>Both are peak-area proxies, and both assume CoA per cell is constant between genotypes. That is an assumption, not a measurement. It is far better than no normalisation, but it is not equivalent to protein or cell count.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="mapframe">
+SVGHERE
+</div>
+<p class="cap">Each slice is that species' share of total measured CoA, with free CoASH shown as a dashed slice. Means of per-sample shares, n = 5. Valeryl-CoA is excluded — it reaches 35% of signal in KO-HPLM, which is not credible for a C5 species and reflects the channel interference identified earlier.</p>
+</section>
+
+<section>
+<h2>How propionyl-CoA compares</h2>
+<p>Propionyl-CoA is the second-smallest species in the pool: <strong>0.58% of total CoA in K27M and 0.78% in KO</strong>, against acetyl-CoA at 40%. It is roughly one-seventieth of the acetyl-CoA pool.</p>
+<p class="warnbox"><strong>And after normalisation it is higher in KO, not in K27M</strong> — 1.34×, p = 0.014. On raw peak area the same comparison reads K27M 1.98× higher (p = 0.004). The reversal is entirely explained by loading: KO-HPLM samples carry 2.7× less total CoA. So a normalised composition plot of the HPLM arm will not support the Figure 4B direction; it will contradict it.</p>
+<p>Worth holding alongside the enrichment result from the same samples, which is unaffected by any of this: isoleucine-derived propionyl-CoA (M+3) is <strong>7.04% in K27M versus 1.71% in KO, a 4.1-fold difference at p = 3e-5</strong>, with identical entry enrichment at the C5 ester. Put together, the HPLM arm says K27M cells do not hold a larger propionyl-CoA pool — they hold a pool that is far more isoleucine-derived. That is a statement about <em>source</em>, not size, and it is arguably the more interesting claim.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Species</th><th>K27M % of CoA pool</th><th>KO % of CoA pool</th><th>KO / K27M</th><th>p</th></tr></thead>
+<tbody>
+<tr><td>Acetyl-CoA</td><td class="num">40.29 ± 0.66</td><td class="num">40.39 ± 1.47</td><td class="num">1.00</td><td class="num">0.894</td></tr>
+<tr><td>3HMG-CoA</td><td class="num">28.72 ± 2.80</td><td class="num">18.41 ± 0.95</td><td class="num">0.64</td><td class="num">0.001</td></tr>
+<tr><td>Glutaryl-CoA</td><td class="num">11.14 ± 1.57</td><td class="num">6.21 ± 0.30</td><td class="num">0.56</td><td class="num">0.002</td></tr>
+<tr><td>Butyryl-CoA</td><td class="num">9.49 ± 1.26</td><td class="num">23.23 ± 1.29</td><td class="num">2.45</td><td class="num">&lt;0.001</td></tr>
+<tr><td>Succinyl-CoA</td><td class="num">3.79 ± 0.78</td><td class="num">6.33 ± 1.64</td><td class="num">1.67</td><td class="num">0.022</td></tr>
+<tr><td><em>CoASH (free)</em></td><td class="num">3.50 ± 0.21</td><td class="num">3.27 ± 0.39</td><td class="num">0.93</td><td class="num">0.282</td></tr>
+<tr><td>Malonyl-CoA</td><td class="num">2.29 ± 0.64</td><td class="num">0.99 ± 0.27</td><td class="num">0.43</td><td class="num">0.008</td></tr>
+<tr><td><strong>Propionyl-CoA</strong></td><td class="num"><strong>0.58 ± 0.11</strong></td><td class="num"><strong>0.78 ± 0.06</strong></td><td class="num"><strong>1.34</strong></td><td class="num"><strong>0.014</strong></td></tr>
+<tr><td>3HB-CoA</td><td class="num">0.20 ± 0.08</td><td class="num">0.40 ± 0.03</td><td class="num">2.01</td><td class="num">0.003</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>This has a bearing on Figure 4B — corrected for tracer matching</h2>
+<p class="warnbox"><strong>You were right to ask.</strong> My first pass compared whole conditions without matching on tracer, so three of six rows were unbalanced: BT245 and DIPGXIII in batch 240312 ran 15 vs 10 (isoleucine + valine + unlabelled against isoleucine + valine, since the KO arms have no unlabelled group), and DIPGXIII batch 240911 ran 10 vs 5. Every row below is now a true 5 vs 5 within a single tracer. The HPLM analysis above was already tracer-matched, so the donuts and the composition table are unaffected.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Comparison</th><th>Tracer</th><th>n</th><th>Loading<br>(CoASH KO/K27M)</th><th>Propionyl K27M/KO<br>raw</th><th>÷ total CoA</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>DIPGXIII, batch 240312</td><td class="num">Ile</td><td class="num">5 v 5</td><td class="num">0.61 (p = 0.18)</td><td class="num">11.45 (p = 0.002)</td><td class="num">7.40 (p &lt; 0.0001)</td><td><span class="pill g">holds</span></td></tr>
+<tr><td>BT245, batch 240911</td><td class="num">Leu</td><td class="num">5 v 5</td><td class="num">0.94 (p = 0.40)</td><td class="num">2.59 (p &lt; 0.0001)</td><td class="num">2.73 (p &lt; 0.0001)</td><td><span class="pill g">holds</span></td></tr>
+<tr><td>DIPGXIII, batch 240911</td><td class="num">Leu</td><td class="num">5 v 5</td><td class="num">0.31 (p = 0.0001)</td><td class="num">4.46 (p = 0.0007)</td><td class="num">1.77 (p = 0.0001)</td><td><span class="pill g">holds, attenuated</span></td></tr>
+<tr><td>DIPGXIII, batch 240312</td><td class="num">Val</td><td class="num">5 v 5</td><td class="num">0.60 (p = 0.19)</td><td class="num">3.73 (p = 0.15)</td><td class="num">2.84 (p = 0.060)</td><td><span class="pill y">trend</span></td></tr>
+<tr><td>BT245, batch 240312</td><td class="num">Ile</td><td class="num">5 v 5</td><td class="num">0.92 (p = 0.81)</td><td class="num">1.26 (p = 0.14)</td><td class="num">1.11 (p = 0.25)</td><td><span class="pill y">null</span></td></tr>
+<tr><td>BT245, batch 240312</td><td class="num">Val</td><td class="num">5 v 5</td><td class="num">0.32 (p = 0.059)</td><td class="num">1.75 (p = 0.012)</td><td class="num">1.09 (p = 0.41)</td><td><span class="pill y">null once normalised</span></td></tr>
+<tr><td>DIPGXIII, DMEM</td><td class="num">Ile</td><td class="num">5 v 5</td><td class="num">0.82 (p = 0.11)</td><td class="num">1.07 (p = 0.74)</td><td class="num">0.92 (p = 0.42)</td><td><span class="pill y">null</span></td></tr>
+<tr><td>DIPGXIII, HPLM</td><td class="num">Ile</td><td class="num">5 v 5</td><td class="num">0.35 (p = 0.0009)</td><td class="num">1.98 (p = 0.004)</td><td class="num">0.75 (p = 0.014)</td><td><span class="pill r">reverses</span></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Matching changes one of my claims and strengthens another.</strong> I said last time that loading differs in four of six comparisons; with proper 5 vs 5 matching it is significant in only <strong>two of eight</strong> — DIPGXIII batch 240911 (0.31) and HPLM (0.35). The others sit between 0.32 and 0.94 and are not significant at n = 5, so the earlier figure was partly an artefact of pooling unbalanced groups with an extra unlabelled arm on the K27M side. Conversely, the DIPGXIII batch 240312 isoleucine comparison is <em>stronger</em> matched than pooled: 7.40× rather than 5.17×, at p &lt; 0.0001.</p>
+<p class="okbox"><strong>The core claim survives, and is cleaner than it looked.</strong> After normalisation, propionyl-CoA is elevated in K27M in three comparisons at p ≤ 0.0001 — DIPGXIII 240312 isoleucine 7.40×, BT245 240911 leucine 2.73×, DIPGXIII 240911 leucine 1.77× — with a fourth as a trend (DIPGXIII 240312 valine, 2.84×, p = 0.060). Three comparisons are null and one reverses, and all four of those are in BT245 batch 240312 or in the two special media. Note the pattern: the comparisons that hold span both cell lines, both batches, and three different tracers, which is what you want for a robust abundance claim.</p>
+<p>I could not reconstruct Figure 4B's source during the earlier audit, so I still cannot say which samples or normalisation it used. Two things worth settling with the Snyder lab: whether the Figure 4B values are tracer-matched, and whether they carry any loading normalisation. If the answer to either is no, the eight rows above give you a defensible replacement — and the fold changes you can report (1.77× to 7.40×) bracket the manuscript's current "2.6–4.5 fold".</p>
+
+</section>
+
+<footer>
+<p class="meta">Total CoA is the summed isotopologue peak area of the eight retained acyl-CoA species plus free CoASH, computed per sample so that each sample is self-normalising. Welch unequal-variance t-tests, uncorrected. Peak area is not molar abundance; shares compare a given species across conditions, not different species to each other.</p>
+</footer>
+</div>

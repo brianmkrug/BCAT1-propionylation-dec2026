@@ -1,0 +1,1172 @@
+<div class="wrap">
+<header>
+<h1>shBCAT1 normalisation, and Figure S4 version 2</h1>
+<p class="lede">Your shBCAT1 harvest was much smaller than shNT, so every raw peak area in this comparison is depressed by cell number as well as by biology. Dividing by the total CoA pool separates the two — and it changes which parts of Figure S4 survive.</p>
+<p class="meta">DIPGXIII K27M shNT vs shBCAT1 · batch 240911 · [U-¹³C]Ile, [U-¹³C,¹⁵N]Val, [U-¹³C,¹⁵N]Leu arms · n = 5 per arm, 15 pooled · Welch's t-test</p>
+</header>
+
+<section>
+<h2>1 · The loading problem is severe, and CoASH cannot fix it</h2>
+<p>Total CoA — free CoASH plus all nine acyl-CoAs — is <strong>0.306 of shNT in shBCAT1</strong> (p = 1.0e−8), and it falls by a similar factor in each tracer arm separately (×0.261, ×0.367, ×0.276). A 3.3-fold global drop is far more than any plausible metabolic effect on the whole CoA pool; it is cell number.</p>
+<p>The important new result is the panel on the right. In the HPLM K27M-vs-KO comparison we checked earlier, free CoASH held a constant share of the pool (3.50% vs 3.27%, p = 0.28), which made CoASH an acceptable denominator there. <strong>Here it does not hold.</strong> Free CoASH falls 0.671-fold while the pool as a whole falls only 0.306-fold, so its share of total CoA drops from <strong>5.52% to 3.71% (p = 1.5 × 10⁻⁵)</strong> — significantly in all three arms. The pool genuinely re-acylates under knockdown.</p>
+<div class="okbox"><strong>So total CoA is the right denominator here, for a specific reason:</strong> it is the one quantity that is invariant to a redistribution between free and acylated CoA. Normalising to CoASH would inflate every acyl-CoA by a further ~1.5× and manufacture increases that are not there — compare the ÷CoASH and ÷total-CoA columns in §3.</div>
+<div class="mapframe"><svg viewBox="0 0 1180 798" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="shNT versus shBCAT1 CoA pool composition">
+<rect x="0" y="34" width="1180" height="176" rx="4" class="band"/>
+<text x="16" y="24" class="sec">Why the denominator matters here<tspan class="secsub" dx="10">DIPGXIII K27M shNT vs shBCAT1 · batch 240911 · n = 5 per tracer arm, 15 pooled</tspan></text>
+<text x="74" y="50" class="ctxl">Total CoA pool collapses with knockdown</text>
+<text x="74" y="62" class="ctxl2">raw summed peak area · free CoASH + all nine acyl-CoAs  ·  ×10⁶ AUC</text>
+<line x1="72" y1="166" x2="420" y2="166" class="axis"/>
+<line x1="72" y1="66" x2="72" y2="166" class="axis"/>
+<text x="69" y="72" class="ytick">289</text>
+<text x="69" y="169" class="ytick">0</text>
+<rect x="80" y="111.1" width="20" height="54.9" class="bar k"/>
+<line x1="90" y1="107.4" x2="90" y2="114.8" class="ebar"/>
+<line x1="86.5" y1="107.4" x2="93.5" y2="107.4" class="ebar"/>
+<circle cx="82.8" cy="115.2" r="1.7" class="dot k"/>
+<circle cx="86.4" cy="96.2" r="1.7" class="dot k"/>
+<circle cx="90.0" cy="106.0" r="1.7" class="dot k"/>
+<circle cx="93.6" cy="84.6" r="1.7" class="dot k"/>
+<circle cx="97.2" cy="105.7" r="1.7" class="dot k"/>
+<circle cx="82.8" cy="134.6" r="1.7" class="dot k"/>
+<circle cx="86.4" cy="130.5" r="1.7" class="dot k"/>
+<circle cx="90.0" cy="123.9" r="1.7" class="dot k"/>
+<circle cx="93.6" cy="119.8" r="1.7" class="dot k"/>
+<circle cx="97.2" cy="125.8" r="1.7" class="dot k"/>
+<circle cx="82.8" cy="115.2" r="1.7" class="dot k"/>
+<circle cx="86.4" cy="104.8" r="1.7" class="dot k"/>
+<circle cx="90.0" cy="108.2" r="1.7" class="dot k"/>
+<circle cx="93.6" cy="93.5" r="1.7" class="dot k"/>
+<circle cx="97.2" cy="102.6" r="1.7" class="dot k"/>
+<rect x="104" y="149.2" width="20" height="16.8" class="bar o"/>
+<line x1="114" y1="147.6" x2="114" y2="150.8" class="ebar"/>
+<line x1="110.5" y1="147.6" x2="117.5" y2="147.6" class="ebar"/>
+<circle cx="106.8" cy="152.1" r="1.7" class="dot o"/>
+<circle cx="110.4" cy="150.4" r="1.7" class="dot o"/>
+<circle cx="114.0" cy="148.5" r="1.7" class="dot o"/>
+<circle cx="117.6" cy="151.2" r="1.7" class="dot o"/>
+<circle cx="121.2" cy="139.0" r="1.7" class="dot o"/>
+<circle cx="106.8" cy="152.4" r="1.7" class="dot o"/>
+<circle cx="110.4" cy="155.0" r="1.7" class="dot o"/>
+<circle cx="114.0" cy="157.2" r="1.7" class="dot o"/>
+<circle cx="117.6" cy="157.0" r="1.7" class="dot o"/>
+<circle cx="121.2" cy="157.5" r="1.7" class="dot o"/>
+<circle cx="106.8" cy="142.6" r="1.7" class="dot o"/>
+<circle cx="110.4" cy="144.1" r="1.7" class="dot o"/>
+<circle cx="114.0" cy="148.5" r="1.7" class="dot o"/>
+<circle cx="117.6" cy="143.1" r="1.7" class="dot o"/>
+<circle cx="121.2" cy="139.4" r="1.7" class="dot o"/>
+<text x="102" y="178" class="xlab">all 15</text>
+<text x="102" y="190" class="fc dn">×0.306</text>
+<text x="102" y="200" class="pv">p 1.0e−8</text>
+<rect x="178" y="126.9" width="20" height="39.1" class="bar k"/>
+<line x1="188" y1="124.3" x2="188" y2="129.5" class="ebar"/>
+<line x1="184.5" y1="124.3" x2="191.5" y2="124.3" class="ebar"/>
+<circle cx="180.8" cy="134.6" r="1.7" class="dot k"/>
+<circle cx="184.4" cy="130.5" r="1.7" class="dot k"/>
+<circle cx="188.0" cy="123.9" r="1.7" class="dot k"/>
+<circle cx="191.6" cy="119.8" r="1.7" class="dot k"/>
+<circle cx="195.2" cy="125.8" r="1.7" class="dot k"/>
+<rect x="202" y="155.8" width="20" height="10.2" class="bar o"/>
+<line x1="212" y1="154.8" x2="212" y2="156.7" class="ebar"/>
+<line x1="208.5" y1="154.8" x2="215.5" y2="154.8" class="ebar"/>
+<circle cx="204.8" cy="152.4" r="1.7" class="dot o"/>
+<circle cx="208.4" cy="155.0" r="1.7" class="dot o"/>
+<circle cx="212.0" cy="157.2" r="1.7" class="dot o"/>
+<circle cx="215.6" cy="157.0" r="1.7" class="dot o"/>
+<circle cx="219.2" cy="157.5" r="1.7" class="dot o"/>
+<text x="200" y="178" class="xlab">Ile</text>
+<text x="200" y="190" class="fc dn">×0.261</text>
+<text x="200" y="200" class="pv">p 1.2e−4</text>
+<rect x="276" y="104.9" width="20" height="61.1" class="bar k"/>
+<line x1="286" y1="101.3" x2="286" y2="108.4" class="ebar"/>
+<line x1="282.5" y1="101.3" x2="289.5" y2="101.3" class="ebar"/>
+<circle cx="278.8" cy="115.2" r="1.7" class="dot k"/>
+<circle cx="282.4" cy="104.8" r="1.7" class="dot k"/>
+<circle cx="286.0" cy="108.2" r="1.7" class="dot k"/>
+<circle cx="289.6" cy="93.5" r="1.7" class="dot k"/>
+<circle cx="293.2" cy="102.6" r="1.7" class="dot k"/>
+<rect x="300" y="143.5" width="20" height="22.5" class="bar o"/>
+<line x1="310" y1="142.1" x2="310" y2="145.0" class="ebar"/>
+<line x1="306.5" y1="142.1" x2="313.5" y2="142.1" class="ebar"/>
+<circle cx="302.8" cy="142.6" r="1.7" class="dot o"/>
+<circle cx="306.4" cy="144.1" r="1.7" class="dot o"/>
+<circle cx="310.0" cy="148.5" r="1.7" class="dot o"/>
+<circle cx="313.6" cy="143.1" r="1.7" class="dot o"/>
+<circle cx="317.2" cy="139.4" r="1.7" class="dot o"/>
+<text x="298" y="178" class="xlab">Val</text>
+<text x="298" y="190" class="fc dn">×0.367</text>
+<text x="298" y="200" class="pv">p 1.2e−4</text>
+<rect x="374" y="101.6" width="20" height="64.4" class="bar k"/>
+<line x1="384" y1="96.4" x2="384" y2="106.8" class="ebar"/>
+<line x1="380.5" y1="96.4" x2="387.5" y2="96.4" class="ebar"/>
+<circle cx="376.8" cy="115.2" r="1.7" class="dot k"/>
+<circle cx="380.4" cy="96.2" r="1.7" class="dot k"/>
+<circle cx="384.0" cy="106.0" r="1.7" class="dot k"/>
+<circle cx="387.6" cy="84.6" r="1.7" class="dot k"/>
+<circle cx="391.2" cy="105.7" r="1.7" class="dot k"/>
+<rect x="398" y="148.2" width="20" height="17.8" class="bar o"/>
+<line x1="408" y1="145.9" x2="408" y2="150.6" class="ebar"/>
+<line x1="404.5" y1="145.9" x2="411.5" y2="145.9" class="ebar"/>
+<circle cx="400.8" cy="152.1" r="1.7" class="dot o"/>
+<circle cx="404.4" cy="150.4" r="1.7" class="dot o"/>
+<circle cx="408.0" cy="148.5" r="1.7" class="dot o"/>
+<circle cx="411.6" cy="151.2" r="1.7" class="dot o"/>
+<circle cx="415.2" cy="139.0" r="1.7" class="dot o"/>
+<text x="396" y="178" class="xlab">Leu</text>
+<text x="396" y="190" class="fc dn">×0.276</text>
+<text x="396" y="200" class="pv">p 2.5e−4</text>
+<text x="644" y="50" class="ctxl">...and the pool re-acylates, so CoASH is a biased denominator</text>
+<text x="644" y="62" class="ctxl2">free CoASH as % of that total CoA pool</text>
+<line x1="642" y1="166" x2="990" y2="166" class="axis"/>
+<line x1="642" y1="66" x2="642" y2="166" class="axis"/>
+<text x="639" y="72" class="ytick">10.3</text>
+<text x="639" y="169" class="ytick">0</text>
+<rect x="650" y="114.5" width="20" height="51.5" class="bar k"/>
+<line x1="660" y1="111.8" x2="660" y2="117.2" class="ebar"/>
+<line x1="656.5" y1="111.8" x2="663.5" y2="111.8" class="ebar"/>
+<circle cx="652.8" cy="84.6" r="1.7" class="dot k"/>
+<circle cx="656.4" cy="108.4" r="1.7" class="dot k"/>
+<circle cx="660.0" cy="117.9" r="1.7" class="dot k"/>
+<circle cx="663.6" cy="119.7" r="1.7" class="dot k"/>
+<circle cx="667.2" cy="108.4" r="1.7" class="dot k"/>
+<circle cx="652.8" cy="123.9" r="1.7" class="dot k"/>
+<circle cx="656.4" cy="119.8" r="1.7" class="dot k"/>
+<circle cx="660.0" cy="125.2" r="1.7" class="dot k"/>
+<circle cx="663.6" cy="121.7" r="1.7" class="dot k"/>
+<circle cx="667.2" cy="123.1" r="1.7" class="dot k"/>
+<circle cx="652.8" cy="105.4" r="1.7" class="dot k"/>
+<circle cx="656.4" cy="117.2" r="1.7" class="dot k"/>
+<circle cx="660.0" cy="113.0" r="1.7" class="dot k"/>
+<circle cx="663.6" cy="119.6" r="1.7" class="dot k"/>
+<circle cx="667.2" cy="109.9" r="1.7" class="dot k"/>
+<rect x="674" y="131.4" width="20" height="34.6" class="bar o"/>
+<line x1="684" y1="130.7" x2="684" y2="132.1" class="ebar"/>
+<line x1="680.5" y1="130.7" x2="687.5" y2="130.7" class="ebar"/>
+<circle cx="676.8" cy="132.1" r="1.7" class="dot o"/>
+<circle cx="680.4" cy="128.4" r="1.7" class="dot o"/>
+<circle cx="684.0" cy="129.6" r="1.7" class="dot o"/>
+<circle cx="687.6" cy="129.8" r="1.7" class="dot o"/>
+<circle cx="691.2" cy="133.2" r="1.7" class="dot o"/>
+<circle cx="676.8" cy="132.5" r="1.7" class="dot o"/>
+<circle cx="680.4" cy="134.3" r="1.7" class="dot o"/>
+<circle cx="684.0" cy="132.4" r="1.7" class="dot o"/>
+<circle cx="687.6" cy="135.5" r="1.7" class="dot o"/>
+<circle cx="691.2" cy="133.4" r="1.7" class="dot o"/>
+<circle cx="676.8" cy="129.6" r="1.7" class="dot o"/>
+<circle cx="680.4" cy="130.0" r="1.7" class="dot o"/>
+<circle cx="684.0" cy="134.8" r="1.7" class="dot o"/>
+<circle cx="687.6" cy="125.8" r="1.7" class="dot o"/>
+<circle cx="691.2" cy="130.1" r="1.7" class="dot o"/>
+<text x="672" y="178" class="xlab">all 15</text>
+<text x="672" y="190" class="fc dn">×0.671</text>
+<text x="672" y="200" class="pv">p 1.5e−5</text>
+<rect x="748" y="122.7" width="20" height="43.3" class="bar k"/>
+<line x1="758" y1="121.8" x2="758" y2="123.7" class="ebar"/>
+<line x1="754.5" y1="121.8" x2="761.5" y2="121.8" class="ebar"/>
+<circle cx="750.8" cy="123.9" r="1.7" class="dot k"/>
+<circle cx="754.4" cy="119.8" r="1.7" class="dot k"/>
+<circle cx="758.0" cy="125.2" r="1.7" class="dot k"/>
+<circle cx="761.6" cy="121.7" r="1.7" class="dot k"/>
+<circle cx="765.2" cy="123.1" r="1.7" class="dot k"/>
+<rect x="772" y="133.6" width="20" height="32.4" class="bar o"/>
+<line x1="782" y1="133.1" x2="782" y2="134.2" class="ebar"/>
+<line x1="778.5" y1="133.1" x2="785.5" y2="133.1" class="ebar"/>
+<circle cx="774.8" cy="132.5" r="1.7" class="dot o"/>
+<circle cx="778.4" cy="134.3" r="1.7" class="dot o"/>
+<circle cx="782.0" cy="132.4" r="1.7" class="dot o"/>
+<circle cx="785.6" cy="135.5" r="1.7" class="dot o"/>
+<circle cx="789.2" cy="133.4" r="1.7" class="dot o"/>
+<text x="770" y="178" class="xlab">Ile</text>
+<text x="770" y="190" class="fc dn">×0.748</text>
+<text x="770" y="200" class="pv">p 3.1e−5</text>
+<rect x="846" y="113.0" width="20" height="53.0" class="bar k"/>
+<line x1="856" y1="110.5" x2="856" y2="115.6" class="ebar"/>
+<line x1="852.5" y1="110.5" x2="859.5" y2="110.5" class="ebar"/>
+<circle cx="848.8" cy="105.4" r="1.7" class="dot k"/>
+<circle cx="852.4" cy="117.2" r="1.7" class="dot k"/>
+<circle cx="856.0" cy="113.0" r="1.7" class="dot k"/>
+<circle cx="859.6" cy="119.6" r="1.7" class="dot k"/>
+<circle cx="863.2" cy="109.9" r="1.7" class="dot k"/>
+<rect x="870" y="130.1" width="20" height="35.9" class="bar o"/>
+<line x1="880" y1="128.6" x2="880" y2="131.5" class="ebar"/>
+<line x1="876.5" y1="128.6" x2="883.5" y2="128.6" class="ebar"/>
+<circle cx="872.8" cy="129.6" r="1.7" class="dot o"/>
+<circle cx="876.4" cy="130.0" r="1.7" class="dot o"/>
+<circle cx="880.0" cy="134.8" r="1.7" class="dot o"/>
+<circle cx="883.6" cy="125.8" r="1.7" class="dot o"/>
+<circle cx="887.2" cy="130.1" r="1.7" class="dot o"/>
+<text x="868" y="178" class="xlab">Val</text>
+<text x="868" y="190" class="fc dn">×0.679</text>
+<text x="868" y="200" class="pv">p 9.3e−4</text>
+<rect x="944" y="107.8" width="20" height="58.2" class="bar k"/>
+<line x1="954" y1="101.5" x2="954" y2="114.0" class="ebar"/>
+<line x1="950.5" y1="101.5" x2="957.5" y2="101.5" class="ebar"/>
+<circle cx="946.8" cy="84.6" r="1.7" class="dot k"/>
+<circle cx="950.4" cy="108.4" r="1.7" class="dot k"/>
+<circle cx="954.0" cy="117.9" r="1.7" class="dot k"/>
+<circle cx="957.6" cy="119.7" r="1.7" class="dot k"/>
+<circle cx="961.2" cy="108.4" r="1.7" class="dot k"/>
+<rect x="968" y="130.6" width="20" height="35.4" class="bar o"/>
+<line x1="978" y1="129.7" x2="978" y2="131.5" class="ebar"/>
+<line x1="974.5" y1="129.7" x2="981.5" y2="129.7" class="ebar"/>
+<circle cx="970.8" cy="132.1" r="1.7" class="dot o"/>
+<circle cx="974.4" cy="128.4" r="1.7" class="dot o"/>
+<circle cx="978.0" cy="129.6" r="1.7" class="dot o"/>
+<circle cx="981.6" cy="129.8" r="1.7" class="dot o"/>
+<circle cx="985.2" cy="133.2" r="1.7" class="dot o"/>
+<text x="966" y="178" class="xlab">Leu</text>
+<text x="966" y="190" class="fc dn">×0.608</text>
+<text x="966" y="200" class="pv">p 0.021</text>
+<rect x="0" y="292" width="1180" height="190" rx="4" class="band"/>
+<text x="16" y="282" class="sec">Composition of the CoA pool<tspan class="secsub" dx="10">each species as % of total CoA · all three tracer arms pooled, 15 vs 15 · dots are replicates</tspan></text>
+<text x="87.5" y="314" class="mt">Acetyl</text>
+<line x1="57" y1="438" x2="121" y2="438" class="axis"/>
+<line x1="57" y1="328" x2="57" y2="438" class="axis"/>
+<text x="54" y="334" class="ytick">75.9</text>
+<text x="54" y="441" class="ytick">0</text>
+<rect x="62" y="364.5" width="20" height="73.5" class="bar k"/>
+<line x1="72.0" y1="363.3" x2="72.0" y2="365.7" class="ebar"/>
+<line x1="68.5" y1="363.3" x2="75.5" y2="363.3" class="ebar"/>
+<circle cx="64.8" cy="356.0" r="1.6" class="dot k"/>
+<circle cx="68.4" cy="363.5" r="1.6" class="dot k"/>
+<circle cx="72.0" cy="365.3" r="1.6" class="dot k"/>
+<circle cx="75.6" cy="369.0" r="1.6" class="dot k"/>
+<circle cx="79.2" cy="366.8" r="1.6" class="dot k"/>
+<circle cx="64.8" cy="360.3" r="1.6" class="dot k"/>
+<circle cx="68.4" cy="357.3" r="1.6" class="dot k"/>
+<circle cx="72.0" cy="364.4" r="1.6" class="dot k"/>
+<circle cx="75.6" cy="361.8" r="1.6" class="dot k"/>
+<circle cx="79.2" cy="365.2" r="1.6" class="dot k"/>
+<circle cx="64.8" cy="361.6" r="1.6" class="dot k"/>
+<circle cx="68.4" cy="367.4" r="1.6" class="dot k"/>
+<circle cx="72.0" cy="365.4" r="1.6" class="dot k"/>
+<circle cx="75.6" cy="371.1" r="1.6" class="dot k"/>
+<circle cx="79.2" cy="372.3" r="1.6" class="dot k"/>
+<text x="72.0" y="450" class="xlab">shNT</text>
+<rect x="93" y="363.7" width="20" height="74.3" class="bar o"/>
+<line x1="103.0" y1="362.9" x2="103.0" y2="364.5" class="ebar"/>
+<line x1="99.5" y1="362.9" x2="106.5" y2="362.9" class="ebar"/>
+<circle cx="95.8" cy="366.8" r="1.6" class="dot o"/>
+<circle cx="99.4" cy="360.7" r="1.6" class="dot o"/>
+<circle cx="103.0" cy="364.0" r="1.6" class="dot o"/>
+<circle cx="106.6" cy="361.8" r="1.6" class="dot o"/>
+<circle cx="110.2" cy="368.1" r="1.6" class="dot o"/>
+<circle cx="95.8" cy="363.1" r="1.6" class="dot o"/>
+<circle cx="99.4" cy="364.6" r="1.6" class="dot o"/>
+<circle cx="103.0" cy="360.1" r="1.6" class="dot o"/>
+<circle cx="106.6" cy="363.1" r="1.6" class="dot o"/>
+<circle cx="110.2" cy="356.7" r="1.6" class="dot o"/>
+<circle cx="95.8" cy="367.9" r="1.6" class="dot o"/>
+<circle cx="99.4" cy="364.6" r="1.6" class="dot o"/>
+<circle cx="103.0" cy="364.7" r="1.6" class="dot o"/>
+<circle cx="106.6" cy="363.3" r="1.6" class="dot o"/>
+<circle cx="110.2" cy="366.3" r="1.6" class="dot o"/>
+<text x="103.0" y="450" class="xlab">shBCAT1</text>
+<text x="87.5" y="464" class="fc ns">+0.02</text>
+<text x="87.5" y="474" class="pv">p = 0.592</text>
+<text x="211.5" y="314" class="mt">3HMG</text>
+<line x1="181" y1="438" x2="245" y2="438" class="axis"/>
+<line x1="181" y1="328" x2="181" y2="438" class="axis"/>
+<text x="178" y="334" class="ytick">43.6</text>
+<text x="178" y="441" class="ytick">0</text>
+<rect x="186" y="379.8" width="20" height="58.2" class="bar k"/>
+<line x1="196.0" y1="375.6" x2="196.0" y2="384.0" class="ebar"/>
+<line x1="192.5" y1="375.6" x2="199.5" y2="375.6" class="ebar"/>
+<circle cx="188.8" cy="401.6" r="1.6" class="dot k"/>
+<circle cx="192.4" cy="378.3" r="1.6" class="dot k"/>
+<circle cx="196.0" cy="366.4" r="1.6" class="dot k"/>
+<circle cx="199.6" cy="356.0" r="1.6" class="dot k"/>
+<circle cx="203.2" cy="365.9" r="1.6" class="dot k"/>
+<circle cx="188.8" cy="398.4" r="1.6" class="dot k"/>
+<circle cx="192.4" cy="402.9" r="1.6" class="dot k"/>
+<circle cx="196.0" cy="386.6" r="1.6" class="dot k"/>
+<circle cx="199.6" cy="389.0" r="1.6" class="dot k"/>
+<circle cx="203.2" cy="386.8" r="1.6" class="dot k"/>
+<circle cx="188.8" cy="399.6" r="1.6" class="dot k"/>
+<circle cx="192.4" cy="375.1" r="1.6" class="dot k"/>
+<circle cx="196.0" cy="368.6" r="1.6" class="dot k"/>
+<circle cx="199.6" cy="357.1" r="1.6" class="dot k"/>
+<circle cx="203.2" cy="364.5" r="1.6" class="dot k"/>
+<text x="196.0" y="450" class="xlab">shNT</text>
+<rect x="217" y="388.3" width="20" height="49.7" class="bar o"/>
+<line x1="227.0" y1="386.6" x2="227.0" y2="389.9" class="ebar"/>
+<line x1="223.5" y1="386.6" x2="230.5" y2="386.6" class="ebar"/>
+<circle cx="219.8" cy="383.4" r="1.6" class="dot o"/>
+<circle cx="223.4" cy="390.6" r="1.6" class="dot o"/>
+<circle cx="227.0" cy="385.0" r="1.6" class="dot o"/>
+<circle cx="230.6" cy="385.4" r="1.6" class="dot o"/>
+<circle cx="234.2" cy="372.2" r="1.6" class="dot o"/>
+<circle cx="219.8" cy="397.6" r="1.6" class="dot o"/>
+<circle cx="223.4" cy="393.2" r="1.6" class="dot o"/>
+<circle cx="227.0" cy="395.5" r="1.6" class="dot o"/>
+<circle cx="230.6" cy="388.2" r="1.6" class="dot o"/>
+<circle cx="234.2" cy="396.2" r="1.6" class="dot o"/>
+<circle cx="219.8" cy="389.6" r="1.6" class="dot o"/>
+<circle cx="223.4" cy="390.8" r="1.6" class="dot o"/>
+<circle cx="227.0" cy="387.8" r="1.6" class="dot o"/>
+<circle cx="230.6" cy="386.9" r="1.6" class="dot o"/>
+<circle cx="234.2" cy="381.9" r="1.6" class="dot o"/>
+<text x="227.0" y="450" class="xlab">shBCAT1</text>
+<text x="211.5" y="464" class="fc ns">-0.23</text>
+<text x="211.5" y="474" class="pv">p = 0.079</text>
+<text x="335.5" y="314" class="mt">Butyryl</text>
+<line x1="305" y1="438" x2="369" y2="438" class="axis"/>
+<line x1="305" y1="328" x2="305" y2="438" class="axis"/>
+<text x="302" y="334" class="ytick">9.7</text>
+<text x="302" y="441" class="ytick">0</text>
+<rect x="310" y="385.0" width="20" height="53.0" class="bar k"/>
+<line x1="320.0" y1="380.6" x2="320.0" y2="389.4" class="ebar"/>
+<line x1="316.5" y1="380.6" x2="323.5" y2="380.6" class="ebar"/>
+<circle cx="312.8" cy="378.2" r="1.6" class="dot k"/>
+<circle cx="316.4" cy="385.4" r="1.6" class="dot k"/>
+<circle cx="320.0" cy="405.7" r="1.6" class="dot k"/>
+<circle cx="323.6" cy="410.7" r="1.6" class="dot k"/>
+<circle cx="327.2" cy="406.8" r="1.6" class="dot k"/>
+<circle cx="312.8" cy="356.2" r="1.6" class="dot k"/>
+<circle cx="316.4" cy="362.5" r="1.6" class="dot k"/>
+<circle cx="320.0" cy="369.9" r="1.6" class="dot k"/>
+<circle cx="323.6" cy="375.6" r="1.6" class="dot k"/>
+<circle cx="327.2" cy="373.0" r="1.6" class="dot k"/>
+<circle cx="312.8" cy="372.7" r="1.6" class="dot k"/>
+<circle cx="316.4" cy="383.9" r="1.6" class="dot k"/>
+<circle cx="320.0" cy="396.2" r="1.6" class="dot k"/>
+<circle cx="323.6" cy="400.3" r="1.6" class="dot k"/>
+<circle cx="327.2" cy="397.9" r="1.6" class="dot k"/>
+<text x="320.0" y="450" class="xlab">shNT</text>
+<rect x="341" y="371.7" width="20" height="66.3" class="bar o"/>
+<line x1="351.0" y1="369.3" x2="351.0" y2="374.2" class="ebar"/>
+<line x1="347.5" y1="369.3" x2="354.5" y2="369.3" class="ebar"/>
+<circle cx="343.8" cy="366.6" r="1.6" class="dot o"/>
+<circle cx="347.4" cy="367.4" r="1.6" class="dot o"/>
+<circle cx="351.0" cy="376.9" r="1.6" class="dot o"/>
+<circle cx="354.6" cy="380.2" r="1.6" class="dot o"/>
+<circle cx="358.2" cy="382.6" r="1.6" class="dot o"/>
+<circle cx="343.8" cy="358.6" r="1.6" class="dot o"/>
+<circle cx="347.4" cy="372.3" r="1.6" class="dot o"/>
+<circle cx="351.0" cy="375.8" r="1.6" class="dot o"/>
+<circle cx="354.6" cy="385.1" r="1.6" class="dot o"/>
+<circle cx="358.2" cy="382.9" r="1.6" class="dot o"/>
+<circle cx="343.8" cy="359.8" r="1.6" class="dot o"/>
+<circle cx="347.4" cy="356.0" r="1.6" class="dot o"/>
+<circle cx="351.0" cy="362.0" r="1.6" class="dot o"/>
+<circle cx="354.6" cy="371.8" r="1.6" class="dot o"/>
+<circle cx="358.2" cy="378.0" r="1.6" class="dot o"/>
+<text x="351.0" y="450" class="xlab">shBCAT1</text>
+<text x="335.5" y="464" class="fc up">+0.32</text>
+<text x="335.5" y="474" class="pv">p = 0.016</text>
+<text x="459.5" y="314" class="mt">CoASH</text>
+<line x1="429" y1="438" x2="493" y2="438" class="axis"/>
+<line x1="429" y1="328" x2="429" y2="438" class="axis"/>
+<text x="426" y="334" class="ytick">10.6</text>
+<text x="426" y="441" class="ytick">0</text>
+<rect x="434" y="386.1" width="20" height="51.9" class="bar k"/>
+<line x1="444.0" y1="383.4" x2="444.0" y2="388.8" class="ebar"/>
+<line x1="440.5" y1="383.4" x2="447.5" y2="383.4" class="ebar"/>
+<circle cx="436.8" cy="356.0" r="1.6" class="dot k"/>
+<circle cx="440.4" cy="379.9" r="1.6" class="dot k"/>
+<circle cx="444.0" cy="389.5" r="1.6" class="dot k"/>
+<circle cx="447.6" cy="391.4" r="1.6" class="dot k"/>
+<circle cx="451.2" cy="379.9" r="1.6" class="dot k"/>
+<circle cx="436.8" cy="395.6" r="1.6" class="dot k"/>
+<circle cx="440.4" cy="391.4" r="1.6" class="dot k"/>
+<circle cx="444.0" cy="396.9" r="1.6" class="dot k"/>
+<circle cx="447.6" cy="393.3" r="1.6" class="dot k"/>
+<circle cx="451.2" cy="394.8" r="1.6" class="dot k"/>
+<circle cx="436.8" cy="376.9" r="1.6" class="dot k"/>
+<circle cx="440.4" cy="388.9" r="1.6" class="dot k"/>
+<circle cx="444.0" cy="384.6" r="1.6" class="dot k"/>
+<circle cx="447.6" cy="391.3" r="1.6" class="dot k"/>
+<circle cx="451.2" cy="381.5" r="1.6" class="dot k"/>
+<text x="444.0" y="450" class="xlab">shNT</text>
+<rect x="465" y="403.2" width="20" height="34.8" class="bar o"/>
+<line x1="475.0" y1="402.5" x2="475.0" y2="403.9" class="ebar"/>
+<line x1="471.5" y1="402.5" x2="478.5" y2="402.5" class="ebar"/>
+<circle cx="467.8" cy="403.9" r="1.6" class="dot o"/>
+<circle cx="471.4" cy="400.1" r="1.6" class="dot o"/>
+<circle cx="475.0" cy="401.3" r="1.6" class="dot o"/>
+<circle cx="478.6" cy="401.5" r="1.6" class="dot o"/>
+<circle cx="482.2" cy="405.0" r="1.6" class="dot o"/>
+<circle cx="467.8" cy="404.3" r="1.6" class="dot o"/>
+<circle cx="471.4" cy="406.1" r="1.6" class="dot o"/>
+<circle cx="475.0" cy="404.2" r="1.6" class="dot o"/>
+<circle cx="478.6" cy="407.3" r="1.6" class="dot o"/>
+<circle cx="482.2" cy="405.2" r="1.6" class="dot o"/>
+<circle cx="467.8" cy="401.3" r="1.6" class="dot o"/>
+<circle cx="471.4" cy="401.7" r="1.6" class="dot o"/>
+<circle cx="475.0" cy="406.6" r="1.6" class="dot o"/>
+<circle cx="478.6" cy="397.4" r="1.6" class="dot o"/>
+<circle cx="482.2" cy="401.9" r="1.6" class="dot o"/>
+<text x="475.0" y="450" class="xlab">shBCAT1</text>
+<text x="459.5" y="464" class="fc dn">-0.58</text>
+<text x="459.5" y="474" class="pv">p = 1.5e−5</text>
+<text x="583.5" y="314" class="mt">Succinyl</text>
+<line x1="553" y1="438" x2="617" y2="438" class="axis"/>
+<line x1="553" y1="328" x2="553" y2="438" class="axis"/>
+<text x="550" y="334" class="ytick">6.7</text>
+<text x="550" y="441" class="ytick">0</text>
+<rect x="558" y="396.2" width="20" height="41.8" class="bar k"/>
+<line x1="568.0" y1="391.0" x2="568.0" y2="401.4" class="ebar"/>
+<line x1="564.5" y1="391.0" x2="571.5" y2="391.0" class="ebar"/>
+<circle cx="560.8" cy="420.5" r="1.6" class="dot k"/>
+<circle cx="564.4" cy="409.8" r="1.6" class="dot k"/>
+<circle cx="568.0" cy="409.0" r="1.6" class="dot k"/>
+<circle cx="571.6" cy="418.8" r="1.6" class="dot k"/>
+<circle cx="575.2" cy="413.0" r="1.6" class="dot k"/>
+<circle cx="560.8" cy="378.3" r="1.6" class="dot k"/>
+<circle cx="564.4" cy="389.7" r="1.6" class="dot k"/>
+<circle cx="568.0" cy="382.6" r="1.6" class="dot k"/>
+<circle cx="571.6" cy="388.7" r="1.6" class="dot k"/>
+<circle cx="575.2" cy="371.7" r="1.6" class="dot k"/>
+<circle cx="560.8" cy="356.0" r="1.6" class="dot k"/>
+<circle cx="564.4" cy="387.8" r="1.6" class="dot k"/>
+<circle cx="568.0" cy="421.8" r="1.6" class="dot k"/>
+<circle cx="571.6" cy="411.8" r="1.6" class="dot k"/>
+<circle cx="575.2" cy="383.6" r="1.6" class="dot k"/>
+<text x="568.0" y="450" class="xlab">shNT</text>
+<rect x="589" y="374.1" width="20" height="63.9" class="bar o"/>
+<line x1="599.0" y1="371.3" x2="599.0" y2="376.9" class="ebar"/>
+<line x1="595.5" y1="371.3" x2="602.5" y2="371.3" class="ebar"/>
+<circle cx="591.8" cy="357.9" r="1.6" class="dot o"/>
+<circle cx="595.4" cy="384.1" r="1.6" class="dot o"/>
+<circle cx="599.0" cy="369.6" r="1.6" class="dot o"/>
+<circle cx="602.6" cy="375.5" r="1.6" class="dot o"/>
+<circle cx="606.2" cy="379.2" r="1.6" class="dot o"/>
+<circle cx="591.8" cy="370.0" r="1.6" class="dot o"/>
+<circle cx="595.4" cy="359.0" r="1.6" class="dot o"/>
+<circle cx="599.0" cy="384.2" r="1.6" class="dot o"/>
+<circle cx="602.6" cy="373.0" r="1.6" class="dot o"/>
+<circle cx="606.2" cy="395.5" r="1.6" class="dot o"/>
+<circle cx="591.8" cy="364.2" r="1.6" class="dot o"/>
+<circle cx="595.4" cy="377.9" r="1.6" class="dot o"/>
+<circle cx="599.0" cy="371.4" r="1.6" class="dot o"/>
+<circle cx="602.6" cy="386.9" r="1.6" class="dot o"/>
+<circle cx="606.2" cy="363.5" r="1.6" class="dot o"/>
+<text x="599.0" y="450" class="xlab">shBCAT1</text>
+<text x="583.5" y="464" class="fc up">+0.61</text>
+<text x="583.5" y="474" class="pv">p = 0.001</text>
+<text x="707.5" y="314" class="mt">Glutaryl</text>
+<line x1="677" y1="438" x2="741" y2="438" class="axis"/>
+<line x1="677" y1="328" x2="677" y2="438" class="axis"/>
+<text x="674" y="334" class="ytick">7.5</text>
+<text x="674" y="441" class="ytick">0</text>
+<rect x="682" y="420.8" width="20" height="17.2" class="bar k"/>
+<line x1="692.0" y1="419.1" x2="692.0" y2="422.5" class="ebar"/>
+<line x1="688.5" y1="419.1" x2="695.5" y2="419.1" class="ebar"/>
+<circle cx="684.8" cy="415.8" r="1.6" class="dot k"/>
+<circle cx="688.4" cy="421.4" r="1.6" class="dot k"/>
+<circle cx="692.0" cy="427.1" r="1.6" class="dot k"/>
+<circle cx="695.6" cy="428.9" r="1.6" class="dot k"/>
+<circle cx="699.2" cy="429.3" r="1.6" class="dot k"/>
+<circle cx="684.8" cy="410.6" r="1.6" class="dot k"/>
+<circle cx="688.4" cy="412.9" r="1.6" class="dot k"/>
+<circle cx="692.0" cy="414.8" r="1.6" class="dot k"/>
+<circle cx="695.6" cy="419.8" r="1.6" class="dot k"/>
+<circle cx="699.2" cy="415.8" r="1.6" class="dot k"/>
+<circle cx="684.8" cy="413.8" r="1.6" class="dot k"/>
+<circle cx="688.4" cy="419.3" r="1.6" class="dot k"/>
+<circle cx="692.0" cy="425.7" r="1.6" class="dot k"/>
+<circle cx="695.6" cy="427.7" r="1.6" class="dot k"/>
+<circle cx="699.2" cy="428.8" r="1.6" class="dot k"/>
+<text x="692.0" y="450" class="xlab">shNT</text>
+<rect x="713" y="389.2" width="20" height="48.8" class="bar o"/>
+<line x1="723.0" y1="383.7" x2="723.0" y2="394.8" class="ebar"/>
+<line x1="719.5" y1="383.7" x2="726.5" y2="383.7" class="ebar"/>
+<circle cx="715.8" cy="398.7" r="1.6" class="dot o"/>
+<circle cx="719.4" cy="407.1" r="1.6" class="dot o"/>
+<circle cx="723.0" cy="407.4" r="1.6" class="dot o"/>
+<circle cx="726.6" cy="408.4" r="1.6" class="dot o"/>
+<circle cx="730.2" cy="409.5" r="1.6" class="dot o"/>
+<circle cx="715.8" cy="362.9" r="1.6" class="dot o"/>
+<circle cx="719.4" cy="356.0" r="1.6" class="dot o"/>
+<circle cx="723.0" cy="359.1" r="1.6" class="dot o"/>
+<circle cx="726.6" cy="362.3" r="1.6" class="dot o"/>
+<circle cx="730.2" cy="363.0" r="1.6" class="dot o"/>
+<circle cx="715.8" cy="392.6" r="1.6" class="dot o"/>
+<circle cx="719.4" cy="400.6" r="1.6" class="dot o"/>
+<circle cx="723.0" cy="399.6" r="1.6" class="dot o"/>
+<circle cx="726.6" cy="404.8" r="1.6" class="dot o"/>
+<circle cx="730.2" cy="406.6" r="1.6" class="dot o"/>
+<text x="723.0" y="450" class="xlab">shBCAT1</text>
+<text x="707.5" y="464" class="fc up">+1.50</text>
+<text x="707.5" y="474" class="pv">p = 4.7e−5</text>
+<text x="831.5" y="314" class="mt">Malonyl</text>
+<line x1="801" y1="438" x2="865" y2="438" class="axis"/>
+<line x1="801" y1="328" x2="801" y2="438" class="axis"/>
+<text x="798" y="334" class="ytick">6.0</text>
+<text x="798" y="441" class="ytick">0</text>
+<rect x="806" y="407.1" width="20" height="30.9" class="bar k"/>
+<line x1="816.0" y1="403.7" x2="816.0" y2="410.5" class="ebar"/>
+<line x1="812.5" y1="403.7" x2="819.5" y2="403.7" class="ebar"/>
+<circle cx="808.8" cy="396.9" r="1.6" class="dot k"/>
+<circle cx="812.4" cy="413.5" r="1.6" class="dot k"/>
+<circle cx="816.0" cy="419.1" r="1.6" class="dot k"/>
+<circle cx="819.6" cy="424.6" r="1.6" class="dot k"/>
+<circle cx="823.2" cy="419.7" r="1.6" class="dot k"/>
+<circle cx="808.8" cy="388.4" r="1.6" class="dot k"/>
+<circle cx="812.4" cy="388.3" r="1.6" class="dot k"/>
+<circle cx="816.0" cy="402.4" r="1.6" class="dot k"/>
+<circle cx="819.6" cy="406.7" r="1.6" class="dot k"/>
+<circle cx="823.2" cy="404.3" r="1.6" class="dot k"/>
+<circle cx="808.8" cy="383.1" r="1.6" class="dot k"/>
+<circle cx="812.4" cy="404.5" r="1.6" class="dot k"/>
+<circle cx="816.0" cy="418.5" r="1.6" class="dot k"/>
+<circle cx="819.6" cy="420.5" r="1.6" class="dot k"/>
+<circle cx="823.2" cy="415.9" r="1.6" class="dot k"/>
+<text x="816.0" y="450" class="xlab">shNT</text>
+<rect x="837" y="393.8" width="20" height="44.2" class="bar o"/>
+<line x1="847.0" y1="389.3" x2="847.0" y2="398.3" class="ebar"/>
+<line x1="843.5" y1="389.3" x2="850.5" y2="389.3" class="ebar"/>
+<circle cx="839.8" cy="400.4" r="1.6" class="dot o"/>
+<circle cx="843.4" cy="388.7" r="1.6" class="dot o"/>
+<circle cx="847.0" cy="384.8" r="1.6" class="dot o"/>
+<circle cx="850.6" cy="397.3" r="1.6" class="dot o"/>
+<circle cx="854.2" cy="401.4" r="1.6" class="dot o"/>
+<circle cx="839.8" cy="397.5" r="1.6" class="dot o"/>
+<circle cx="843.4" cy="404.3" r="1.6" class="dot o"/>
+<circle cx="847.0" cy="412.8" r="1.6" class="dot o"/>
+<circle cx="850.6" cy="416.1" r="1.6" class="dot o"/>
+<circle cx="854.2" cy="422.3" r="1.6" class="dot o"/>
+<circle cx="839.8" cy="356.0" r="1.6" class="dot o"/>
+<circle cx="843.4" cy="371.2" r="1.6" class="dot o"/>
+<circle cx="847.0" cy="380.9" r="1.6" class="dot o"/>
+<circle cx="850.6" cy="383.6" r="1.6" class="dot o"/>
+<circle cx="854.2" cy="390.0" r="1.6" class="dot o"/>
+<text x="847.0" y="450" class="xlab">shBCAT1</text>
+<text x="831.5" y="464" class="fc up">+0.52</text>
+<text x="831.5" y="474" class="pv">p = 0.026</text>
+<text x="955.5" y="314" class="mt">Propionyl</text>
+<line x1="925" y1="438" x2="989" y2="438" class="axis"/>
+<line x1="925" y1="328" x2="925" y2="438" class="axis"/>
+<text x="922" y="334" class="ytick">3.7</text>
+<text x="922" y="441" class="ytick">0</text>
+<rect x="930" y="388.6" width="20" height="49.4" class="bar k"/>
+<line x1="940.0" y1="383.4" x2="940.0" y2="393.9" class="ebar"/>
+<line x1="936.5" y1="383.4" x2="943.5" y2="383.4" class="ebar"/>
+<circle cx="932.8" cy="394.4" r="1.6" class="dot k"/>
+<circle cx="936.4" cy="413.4" r="1.6" class="dot k"/>
+<circle cx="940.0" cy="410.2" r="1.6" class="dot k"/>
+<circle cx="943.6" cy="407.0" r="1.6" class="dot k"/>
+<circle cx="947.2" cy="399.1" r="1.6" class="dot k"/>
+<circle cx="932.8" cy="382.3" r="1.6" class="dot k"/>
+<circle cx="936.4" cy="368.6" r="1.6" class="dot k"/>
+<circle cx="940.0" cy="358.3" r="1.6" class="dot k"/>
+<circle cx="943.6" cy="356.0" r="1.6" class="dot k"/>
+<circle cx="947.2" cy="357.5" r="1.6" class="dot k"/>
+<circle cx="932.8" cy="400.3" r="1.6" class="dot k"/>
+<circle cx="936.4" cy="405.0" r="1.6" class="dot k"/>
+<circle cx="940.0" cy="402.9" r="1.6" class="dot k"/>
+<circle cx="943.6" cy="399.3" r="1.6" class="dot k"/>
+<circle cx="947.2" cy="375.2" r="1.6" class="dot k"/>
+<text x="940.0" y="450" class="xlab">shNT</text>
+<rect x="961" y="408.9" width="20" height="29.1" class="bar o"/>
+<line x1="971.0" y1="406.3" x2="971.0" y2="411.5" class="ebar"/>
+<line x1="967.5" y1="406.3" x2="974.5" y2="406.3" class="ebar"/>
+<circle cx="963.8" cy="414.2" r="1.6" class="dot o"/>
+<circle cx="967.4" cy="418.9" r="1.6" class="dot o"/>
+<circle cx="971.0" cy="419.9" r="1.6" class="dot o"/>
+<circle cx="974.6" cy="417.9" r="1.6" class="dot o"/>
+<circle cx="978.2" cy="412.9" r="1.6" class="dot o"/>
+<circle cx="963.8" cy="396.7" r="1.6" class="dot o"/>
+<circle cx="967.4" cy="397.9" r="1.6" class="dot o"/>
+<circle cx="971.0" cy="397.5" r="1.6" class="dot o"/>
+<circle cx="974.6" cy="393.2" r="1.6" class="dot o"/>
+<circle cx="978.2" cy="392.7" r="1.6" class="dot o"/>
+<circle cx="963.8" cy="417.2" r="1.6" class="dot o"/>
+<circle cx="967.4" cy="416.5" r="1.6" class="dot o"/>
+<circle cx="971.0" cy="415.9" r="1.6" class="dot o"/>
+<circle cx="974.6" cy="412.6" r="1.6" class="dot o"/>
+<circle cx="978.2" cy="409.2" r="1.6" class="dot o"/>
+<text x="971.0" y="450" class="xlab">shBCAT1</text>
+<text x="955.5" y="464" class="fc dn">-0.76</text>
+<text x="955.5" y="474" class="pv">p = 0.003</text>
+<text x="1079.5" y="314" class="mt">3HB</text>
+<line x1="1049" y1="438" x2="1113" y2="438" class="axis"/>
+<line x1="1049" y1="328" x2="1049" y2="438" class="axis"/>
+<text x="1046" y="334" class="ytick">0.8</text>
+<text x="1046" y="441" class="ytick">0</text>
+<rect x="1054" y="381.6" width="20" height="56.4" class="bar k"/>
+<line x1="1064.0" y1="377.9" x2="1064.0" y2="385.2" class="ebar"/>
+<line x1="1060.5" y1="377.9" x2="1067.5" y2="377.9" class="ebar"/>
+<circle cx="1056.8" cy="371.5" r="1.6" class="dot k"/>
+<circle cx="1060.4" cy="356.0" r="1.6" class="dot k"/>
+<circle cx="1064.0" cy="378.6" r="1.6" class="dot k"/>
+<circle cx="1067.6" cy="384.0" r="1.6" class="dot k"/>
+<circle cx="1071.2" cy="372.3" r="1.6" class="dot k"/>
+<circle cx="1056.8" cy="401.5" r="1.6" class="dot k"/>
+<circle cx="1060.4" cy="368.8" r="1.6" class="dot k"/>
+<circle cx="1064.0" cy="400.4" r="1.6" class="dot k"/>
+<circle cx="1067.6" cy="384.7" r="1.6" class="dot k"/>
+<circle cx="1071.2" cy="384.6" r="1.6" class="dot k"/>
+<circle cx="1056.8" cy="379.0" r="1.6" class="dot k"/>
+<circle cx="1060.4" cy="364.7" r="1.6" class="dot k"/>
+<circle cx="1064.0" cy="378.8" r="1.6" class="dot k"/>
+<circle cx="1067.6" cy="394.5" r="1.6" class="dot k"/>
+<circle cx="1071.2" cy="404.2" r="1.6" class="dot k"/>
+<text x="1064.0" y="450" class="xlab">shNT</text>
+<rect x="1085" y="413.0" width="20" height="25.0" class="bar o"/>
+<line x1="1095.0" y1="411.5" x2="1095.0" y2="414.4" class="ebar"/>
+<line x1="1091.5" y1="411.5" x2="1098.5" y2="411.5" class="ebar"/>
+<circle cx="1087.8" cy="408.4" r="1.6" class="dot o"/>
+<circle cx="1091.4" cy="407.9" r="1.6" class="dot o"/>
+<circle cx="1095.0" cy="411.7" r="1.6" class="dot o"/>
+<circle cx="1098.6" cy="412.3" r="1.6" class="dot o"/>
+<circle cx="1102.2" cy="414.7" r="1.6" class="dot o"/>
+<circle cx="1087.8" cy="417.7" r="1.6" class="dot o"/>
+<circle cx="1091.4" cy="421.2" r="1.6" class="dot o"/>
+<circle cx="1095.0" cy="413.3" r="1.6" class="dot o"/>
+<circle cx="1098.6" cy="425.6" r="1.6" class="dot o"/>
+<circle cx="1102.2" cy="411.6" r="1.6" class="dot o"/>
+<circle cx="1087.8" cy="407.0" r="1.6" class="dot o"/>
+<circle cx="1091.4" cy="401.9" r="1.6" class="dot o"/>
+<circle cx="1095.0" cy="412.8" r="1.6" class="dot o"/>
+<circle cx="1098.6" cy="415.7" r="1.6" class="dot o"/>
+<circle cx="1102.2" cy="412.5" r="1.6" class="dot o"/>
+<text x="1095.0" y="450" class="xlab">shBCAT1</text>
+<text x="1079.5" y="464" class="fc dn">-1.17</text>
+<text x="1079.5" y="474" class="pv">p = 2.0e−7</text>
+<rect x="0" y="520" width="1180" height="278" rx="4" class="band"/>
+<text x="16" y="510" class="sec">Does it hold in every tracer arm?<tspan class="secsub" dx="10">log₂(shBCAT1 / shNT) of the % share, one point per 5 v 5 arm · filled = p &lt; 0.05</tspan></text>
+<line x1="668.8888888888889" y1="534" x2="668.8888888888889" y2="748" class="zero"/>
+<line x1="360.55555555555554" y1="534" x2="360.55555555555554" y2="748" class="grid"/>
+<text x="360.55555555555554" y="764" class="dbtick">-1.5</text>
+<line x1="463.33333333333337" y1="534" x2="463.33333333333337" y2="748" class="grid"/>
+<text x="463.33333333333337" y="764" class="dbtick">-1.0</text>
+<line x1="566.1111111111111" y1="534" x2="566.1111111111111" y2="748" class="grid"/>
+<text x="566.1111111111111" y="764" class="dbtick">-0.5</text>
+<line x1="668.8888888888889" y1="534" x2="668.8888888888889" y2="748" class="grid"/>
+<text x="668.8888888888889" y="764" class="dbtick">+0.0</text>
+<line x1="771.6666666666667" y1="534" x2="771.6666666666667" y2="748" class="grid"/>
+<text x="771.6666666666667" y="764" class="dbtick">+0.5</text>
+<line x1="874.4444444444445" y1="534" x2="874.4444444444445" y2="748" class="grid"/>
+<text x="874.4444444444445" y="764" class="dbtick">+1.0</text>
+<line x1="977.2222222222223" y1="534" x2="977.2222222222223" y2="748" class="grid"/>
+<text x="977.2222222222223" y="764" class="dbtick">+1.5</text>
+<line x1="1080.0" y1="534" x2="1080.0" y2="748" class="grid"/>
+<text x="1080.0" y="764" class="dbtick">+2.0</text>
+<text x="710.0" y="778" class="dbaxis">log₂ fold change of share (shBCAT1 / shNT)</text>
+<text x="232" y="551" class="dblab">3HB</text>
+<line x1="398.8979637750465" y1="548" x2="475.8123192422522" y2="548" class="dbline"/>
+<rect x="427.0" y="541" width="2.2" height="14" class="pooledmark sig"/>
+<circle cx="398.9" cy="548" r="5.6" class="tdot t-ile sig"/>
+<text x="398.9" y="550.8" class="tdotl sig">I</text>
+<circle cx="475.8" cy="548" r="5.6" class="tdot t-val sig"/>
+<text x="475.8" y="550.8" class="tdotl sig">V</text>
+<circle cx="406.0" cy="548" r="5.6" class="tdot t-leu sig"/>
+<text x="406.0" y="550.8" class="tdotl sig">L</text>
+<text x="1094" y="551" class="tag ok">consistent</text>
+<text x="140" y="551" class="dbnum">-1.17</text>
+<text x="188" y="551" class="dbnum dim">p 2.0e−7</text>
+<text x="232" y="575" class="dblab">Propionyl</text>
+<line x1="502.80465308231396" y1="572" x2="536.571428033787" y2="572" class="dbline"/>
+<rect x="511.2" y="565" width="2.2" height="14" class="pooledmark sig"/>
+<circle cx="506.0" cy="572" r="5.6" class="tdot t-ile sig"/>
+<text x="506.0" y="574.8" class="tdotl sig">I</text>
+<circle cx="502.8" cy="572" r="5.6" class="tdot t-val sig"/>
+<text x="502.8" y="574.8" class="tdotl sig">V</text>
+<circle cx="536.6" cy="572" r="5.6" class="tdot t-leu sig"/>
+<text x="536.6" y="574.8" class="tdotl sig">L</text>
+<text x="1094" y="575" class="tag ok">consistent</text>
+<text x="140" y="575" class="dbnum">-0.76</text>
+<text x="188" y="575" class="dbnum dim">p 0.003</text>
+<text x="232" y="599" class="dblab">CoASH</text>
+<line x1="521.1910587468075" y1="596" x2="582.6243892570238" y2="596" class="dbline"/>
+<rect x="549.6" y="589" width="2.2" height="14" class="pooledmark sig"/>
+<circle cx="582.6" cy="596" r="5.6" class="tdot t-ile sig"/>
+<text x="582.6" y="598.8" class="tdotl sig">I</text>
+<circle cx="553.9" cy="596" r="5.6" class="tdot t-val sig"/>
+<text x="553.9" y="598.8" class="tdotl sig">V</text>
+<circle cx="521.2" cy="596" r="5.6" class="tdot t-leu sig"/>
+<text x="521.2" y="598.8" class="tdotl sig">L</text>
+<text x="1094" y="599" class="tag ok">consistent</text>
+<text x="140" y="599" class="dbnum">-0.58</text>
+<text x="188" y="599" class="dbnum dim">p 1.5e−5</text>
+<text x="232" y="623" class="dblab">3HMG</text>
+<line x1="594.603399842704" y1="620" x2="659.6665268367933" y2="620" class="dbline"/>
+<rect x="621.1" y="613" width="2.2" height="14" class="pooledmark"/>
+<circle cx="659.7" cy="620" r="5.6" class="tdot t-ile"/>
+<text x="659.7" y="622.8" class="tdotl">I</text>
+<circle cx="594.6" cy="620" r="5.6" class="tdot t-val"/>
+<text x="594.6" y="622.8" class="tdotl">V</text>
+<circle cx="620.7" cy="620" r="5.6" class="tdot t-leu"/>
+<text x="620.7" y="622.8" class="tdotl">L</text>
+<text x="1094" y="623" class="tag ns">no change</text>
+<text x="140" y="623" class="dbnum">-0.23</text>
+<text x="188" y="623" class="dbnum dim">p 0.079</text>
+<text x="232" y="647" class="dblab">Acetyl</text>
+<line x1="668.2621373966601" y1="644" x2="678.0408347932964" y2="644" class="dbline"/>
+<rect x="670.9" y="637" width="2.2" height="14" class="pooledmark"/>
+<circle cx="670.0" cy="644" r="5.6" class="tdot t-ile"/>
+<text x="670.0" y="646.8" class="tdotl">I</text>
+<circle cx="678.0" cy="644" r="5.6" class="tdot t-val"/>
+<text x="678.0" y="646.8" class="tdotl">V</text>
+<circle cx="668.3" cy="644" r="5.6" class="tdot t-leu"/>
+<text x="668.3" y="646.8" class="tdotl">L</text>
+<text x="1094" y="647" class="tag ns">no change</text>
+<text x="140" y="647" class="dbnum">+0.02</text>
+<text x="188" y="647" class="dbnum dim">p 0.592</text>
+<text x="232" y="671" class="dblab">Butyryl</text>
+<line x1="635.4700732045808" y1="668" x2="800.092321559549" y2="668" class="dbline flip"/>
+<rect x="734.0" y="661" width="2.2" height="14" class="pooledmark sig"/>
+<circle cx="635.5" cy="668" r="5.6" class="tdot t-ile"/>
+<text x="635.5" y="670.8" class="tdotl">I</text>
+<circle cx="792.4" cy="668" r="5.6" class="tdot t-val sig"/>
+<text x="792.4" y="670.8" class="tdotl sig">V</text>
+<circle cx="800.1" cy="668" r="5.6" class="tdot t-leu sig"/>
+<text x="800.1" y="670.8" class="tdotl sig">L</text>
+<text x="1094" y="671" class="tag warn">sign flips</text>
+<text x="140" y="671" class="dbnum">+0.32</text>
+<text x="188" y="671" class="dbnum dim">p 0.016</text>
+<text x="232" y="695" class="dblab">Malonyl</text>
+<line x1="557.1472245563605" y1="692" x2="887.3891508978472" y2="692" class="dbline flip"/>
+<rect x="773.9" y="685" width="2.2" height="14" class="pooledmark sig"/>
+<circle cx="557.1" cy="692" r="5.6" class="tdot t-ile"/>
+<text x="557.1" y="694.8" class="tdotl">I</text>
+<circle cx="887.4" cy="692" r="5.6" class="tdot t-val sig"/>
+<text x="887.4" y="694.8" class="tdotl sig">V</text>
+<circle cx="854.9" cy="692" r="5.6" class="tdot t-leu sig"/>
+<text x="854.9" y="694.8" class="tdotl sig">L</text>
+<text x="1094" y="695" class="tag warn">sign flips</text>
+<text x="140" y="695" class="dbnum">+0.52</text>
+<text x="188" y="695" class="dbnum dim">p 0.026</text>
+<text x="232" y="719" class="dblab">Succinyl</text>
+<line x1="698.6549554505792" y1="716" x2="965.9516776506566" y2="716" class="dbline flip"/>
+<rect x="793.6" y="709" width="2.2" height="14" class="pooledmark sig"/>
+<circle cx="698.7" cy="716" r="5.6" class="tdot t-ile"/>
+<text x="698.7" y="718.8" class="tdotl">I</text>
+<circle cx="773.7" cy="716" r="5.6" class="tdot t-val"/>
+<text x="773.7" y="718.8" class="tdotl">V</text>
+<circle cx="966.0" cy="716" r="5.6" class="tdot t-leu sig"/>
+<text x="966.0" y="718.8" class="tdotl sig">L</text>
+<text x="1094" y="719" class="tag warn">size varies</text>
+<text x="140" y="719" class="dbnum">+0.61</text>
+<text x="188" y="719" class="dbnum dim">p 0.001</text>
+<text x="232" y="743" class="dblab">Glutaryl</text>
+<line x1="922.6705274921007" y1="740" x2="1025.5725924420278" y2="740" class="dbline"/>
+<rect x="976.4" y="733" width="2.2" height="14" class="pooledmark sig"/>
+<circle cx="1025.6" cy="740" r="5.6" class="tdot t-ile sig"/>
+<text x="1025.6" y="742.8" class="tdotl sig">I</text>
+<circle cx="939.1" cy="740" r="5.6" class="tdot t-val sig"/>
+<text x="939.1" y="742.8" class="tdotl sig">V</text>
+<circle cx="922.7" cy="740" r="5.6" class="tdot t-leu sig"/>
+<text x="922.7" y="742.8" class="tdotl sig">L</text>
+<text x="1094" y="743" class="tag ok">consistent</text>
+<text x="140" y="743" class="dbnum">+1.50</text>
+<text x="188" y="743" class="dbnum dim">p 4.7e−5</text>
+<text x="140" y="534" class="colh">pooled</text>
+<text x="188" y="534" class="colh">15 v 15</text>
+</svg></div>
+<div class="legend"><span><span class="sw" style="background:var(--ile);opacity:.45"></span>shNT</span><span><span class="sw hollow" style="border-color:var(--ile);border-style:dashed"></span>shBCAT1</span><span>dots = individual replicates</span><span>I / V / L = isoleucine, valine, leucine arm</span><span>filled tracer dot = p &lt; 0.05 within that arm</span></div>
+<p class="cap">Top: raw summed peak area of the whole CoA pool (left) and free CoASH expressed as a percentage of it (right), for the pooled 15 v 15 and each 5 v 5 tracer arm. Middle: each of the nine detected species as a percentage of total CoA, pooled across arms. Bottom: log₂ fold change of each species' share, one coloured point per tracer arm, vertical tick = pooled estimate.</p>
+</section>
+
+<section>
+<h2>2 · What survives once loading is removed</h2>
+<p>Three species move in the same direction in <em>all three</em> tracer arms and are safe to report. Three others change sign between arms and should not be.</p>
+<div class="tbl"><table>
+<thead><tr><th>Species</th><th>shNT (% of CoA)</th><th>shBCAT1 (% of CoA)</th><th>log₂FC</th><th>p</th><th>per-arm log₂FC (I / V / L)</th><th>verdict</th></tr></thead>
+<tbody><tr><td><strong>Propionyl</strong></td><td class="num">1.82 ± 0.19</td><td class="num">1.07 ± 0.10</td><td class="num r">-0.76</td><td class="num">0.003</td><td class="num">-0.79 / -0.81 / -0.64</td><td><span class="pill r">reportable — down</span></td></tr>
+<tr><td><strong>3HB</strong></td><td class="num">0.45 ± 0.03</td><td class="num">0.20 ± 0.01</td><td class="num r">-1.17</td><td class="num">2.0e−7</td><td class="num">-1.31 / -0.94 / -1.28</td><td><span class="pill r">reportable — down</span></td></tr>
+<tr><td><strong>CoASH</strong></td><td class="num">5.52 ± 0.29</td><td class="num">3.71 ± 0.07</td><td class="num r">-0.58</td><td class="num">1.5e−5</td><td class="num">-0.42 / -0.56 / -0.72</td><td><span class="pill r">reportable — down</span></td></tr>
+<tr><td><strong>3HMG</strong></td><td class="num">25.36 ± 1.85</td><td class="num">21.67 ± 0.73</td><td class="num y">-0.23</td><td class="num">0.079</td><td class="num">-0.04 / -0.36 / -0.23</td><td><span class="pill y">no change</span></td></tr>
+<tr><td><strong>Acetyl</strong></td><td class="num">55.75 ± 0.90</td><td class="num">56.34 ± 0.60</td><td class="num y">+0.02</td><td class="num">0.592</td><td class="num">+0.01 / +0.04 / -0.00</td><td><span class="pill y">no change</span></td></tr>
+<tr><td><strong>Butyryl</strong></td><td class="num">5.15 ± 0.43</td><td class="num">6.44 ± 0.24</td><td class="num g">+0.32</td><td class="num">0.016</td><td class="num">-0.16 / +0.60 / +0.64</td><td><span class="pill y">sign flips across arms</span></td></tr>
+<tr><td><strong>Malonyl</strong></td><td class="num">1.86 ± 0.21</td><td class="num">2.66 ± 0.27</td><td class="num g">+0.52</td><td class="num">0.026</td><td class="num">-0.54 / +1.06 / +0.90</td><td><span class="pill y">sign flips across arms</span></td></tr>
+<tr><td><strong>Succinyl</strong></td><td class="num">2.79 ± 0.35</td><td class="num">4.27 ± 0.19</td><td class="num g">+0.61</td><td class="num">0.001</td><td class="num">+0.14 / +0.51 / +1.45</td><td><span class="pill y">direction holds, size varies</span></td></tr>
+<tr><td><strong>Glutaryl</strong></td><td class="num">1.29 ± 0.13</td><td class="num">3.64 ± 0.41</td><td class="num g">+1.50</td><td class="num">4.7e−5</td><td class="num">+1.74 / +1.31 / +1.23</td><td><span class="pill g">reportable — up</span></td></tr></tbody></table></div>
+<p class="warnbox"><strong>Propionyl-CoA is the headline.</strong> Its share of the CoA pool falls <strong>1.70-fold</strong> (log₂FC −0.76, p = 0.0025), and consistently: −0.79, −0.64, −0.81 across the Ile, Val and Leu arms. This is the loading-independent form of the Figure 4D claim — BCAT1 knockdown lowers propionyl-CoA not because there are fewer cells, but because propionyl-CoA occupies less of the CoA pool. 3HB-CoA (−1.17) and free CoASH (−0.58) are equally consistent; glutaryl-CoA rises consistently (+1.50).</p>
+<p><strong>Butyryl and malonyl reverse direction between tracer arms</strong> (butyryl −0.16 / +0.60 / +0.64; malonyl −0.54 / +1.06 / +0.90). Their pooled p values look respectable, but that is an artefact of pooling arms that disagree — leave them out. <strong>Succinyl is a softer case:</strong> it rises in all three arms, so the sign is consistent, but the magnitude spans +0.14 (p = 0.44) to +1.45 (p = 0.0002) — a ten-fold spread that the pooled +0.61 hides. Report it only with the per-arm values shown, or not at all.</p>
+<p class="cap">One structural caveat that cannot be removed: these are shares of a closed pool, so they sum to 100% and are not independent. A fall in propionyl's share is a statement about composition, not about absolute concentration. Only an internal-standard-normalised concentration from the Snyder lab, or a protein/cell count from the harvest, would license an absolute claim.</p>
+</section>
+
+<section>
+<h2>3 · Figure S4, version 2</h2>
+<p>Same three branches and the same nodes as the original, with two changes: pool height is now each metabolite ÷ total CoA, rescaled so shNT = 1.00, and the shaded portion of each bar is the <em>labelled</em> fraction of that normalised pool (natural-abundance-corrected MID × pool). The number under each pair is the percentage of that metabolite carrying the skeleton isotopologue.</p>
+<div class="mapframe"><svg viewBox="0 0 1180 826" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure S4 version 2, pool normalised to total CoA">
+<rect x="0" y="32" width="1180" height="236" rx="4" class="band"/>
+<text x="16" y="22" class="lane t-ile">[U-¹³C₆]isoleucine<tspan class="lanesub" dx="12">2-methylbutyryl → propionyl → succinyl</tspan></text>
+<line x1="120" y1="208" x2="120" y2="98" class="axis"/>
+<line x1="117" y1="208.0" x2="123" y2="208.0" class="axis"/>
+<text x="114" y="211.0" class="ytick">0.0</text>
+<line x1="117" y1="176.9" x2="123" y2="176.9" class="axis"/>
+<text x="114" y="179.9" class="ytick">0.5</text>
+<line x1="117" y1="145.8" x2="123" y2="145.8" class="axis"/>
+<text x="114" y="148.8" class="ytick">1.0</text>
+<line x1="117" y1="114.7" x2="123" y2="114.7" class="axis"/>
+<text x="114" y="117.7" class="ytick">1.5</text>
+<text x="114" y="92" class="unit">pool, shNT = 1</text>
+<text x="183.0" y="58" class="nname">C5-acyl-CoA</text>
+<text x="183.0" y="71" class="niso">M+5  2-methylbutyryl</text>
+<line x1="142" y1="208" x2="224" y2="208" class="axis"/>
+<rect x="150" y="145.8" width="26" height="62.2" class="tot-ile nt"/>
+<rect x="150" y="187.3" width="26" height="20.7" class="lab-ile"/>
+<rect x="150" y="145.8" width="26" height="62.2" class="outl-ile nt"/>
+<line x1="163.0" y1="143.0" x2="163.0" y2="148.6" class="ebar"/>
+<line x1="159.0" y1="143.0" x2="167.0" y2="143.0" class="ebar"/>
+<circle cx="154.6" cy="152.1" r="1.8" class="dot nt"/>
+<circle cx="158.8" cy="143.0" r="1.8" class="dot nt"/>
+<circle cx="163.0" cy="149.5" r="1.8" class="dot nt"/>
+<circle cx="167.2" cy="136.2" r="1.8" class="dot nt"/>
+<circle cx="171.4" cy="148.1" r="1.8" class="dot nt"/>
+<text x="163.0" y="129.2" class="bval">1.00</text>
+<text x="163.0" y="220" class="xlab">shNT</text>
+<rect x="190" y="150.0" width="26" height="58.0" class="tot-ile kd"/>
+<rect x="190" y="189.4" width="26" height="18.6" class="lab-ile"/>
+<rect x="190" y="150.0" width="26" height="58.0" class="outl-ile kd"/>
+<line x1="203.0" y1="147.0" x2="203.0" y2="153.0" class="ebar"/>
+<line x1="199.0" y1="147.0" x2="207.0" y2="147.0" class="ebar"/>
+<circle cx="194.6" cy="140.9" r="1.8" class="dot kd"/>
+<circle cx="198.8" cy="152.1" r="1.8" class="dot kd"/>
+<circle cx="203.0" cy="148.4" r="1.8" class="dot kd"/>
+<circle cx="207.2" cy="159.4" r="1.8" class="dot kd"/>
+<circle cx="211.4" cy="149.2" r="1.8" class="dot kd"/>
+<text x="203.0" y="133.9" class="bval">0.93</text>
+<text x="203.0" y="220" class="xlab">shBCAT1</text>
+<text x="183.0" y="235" class="fc ns">pool ×0.93<tspan class="pvin" dx="5">p 0.336</tspan></text>
+<text x="183.0" y="249" class="frac">labelled 33.2% → 32.0%<tspan class="pvin" dx="5">p 0.133</tspan></text>
+<path d="M 234 161.2 L 379 161.2" class="arr"/>
+<path d="M 379 157.6 L 386 161.2 L 379 164.79999999999998 Z" class="ahead"/>
+<text x="310.0" y="155.2" class="enz">ACAT1</text>
+<text x="435.0" y="58" class="nname">Propionyl-CoA</text>
+<text x="435.0" y="71" class="niso">M+3</text>
+<line x1="394" y1="208" x2="476" y2="208" class="axis"/>
+<rect x="402" y="145.8" width="26" height="62.2" class="tot-ile nt"/>
+<rect x="402" y="194.7" width="26" height="13.3" class="lab-ile"/>
+<rect x="402" y="145.8" width="26" height="62.2" class="outl-ile nt"/>
+<line x1="415.0" y1="141.6" x2="415.0" y2="150.0" class="ebar"/>
+<line x1="411.0" y1="141.6" x2="419.0" y2="141.6" class="ebar"/>
+<circle cx="406.6" cy="160.8" r="1.8" class="dot nt"/>
+<circle cx="410.8" cy="149.2" r="1.8" class="dot nt"/>
+<circle cx="415.0" cy="140.5" r="1.8" class="dot nt"/>
+<circle cx="419.2" cy="138.6" r="1.8" class="dot nt"/>
+<circle cx="423.4" cy="139.8" r="1.8" class="dot nt"/>
+<text x="415.0" y="131.6" class="bval">1.00</text>
+<text x="415.0" y="220" class="xlab">shNT</text>
+<rect x="442" y="172.1" width="26" height="35.9" class="tot-ile kd"/>
+<rect x="442" y="202.2" width="26" height="5.8" class="lab-ile"/>
+<rect x="442" y="172.1" width="26" height="35.9" class="outl-ile kd"/>
+<line x1="455.0" y1="171.1" x2="455.0" y2="173.0" class="ebar"/>
+<line x1="451.0" y1="171.1" x2="459.0" y2="171.1" class="ebar"/>
+<circle cx="446.6" cy="173.0" r="1.8" class="dot kd"/>
+<circle cx="450.8" cy="174.0" r="1.8" class="dot kd"/>
+<circle cx="455.0" cy="173.7" r="1.8" class="dot kd"/>
+<circle cx="459.2" cy="170.0" r="1.8" class="dot kd"/>
+<circle cx="463.4" cy="169.6" r="1.8" class="dot kd"/>
+<text x="455.0" y="162.6" class="bval">0.58</text>
+<text x="455.0" y="220" class="xlab">shBCAT1</text>
+<text x="435.0" y="235" class="fc dn">pool ×0.58<tspan class="pvin" dx="5">p 0.003</tspan></text>
+<text x="435.0" y="249" class="frac">labelled 21.6% → 16.1%<tspan class="pvin" dx="5">p 9.1e−4</tspan></text>
+<path d="M 486 161.2 L 631 161.2" class="arr"/>
+<path d="M 631 157.6 L 638 161.2 L 631 164.79999999999998 Z" class="ahead"/>
+<text x="562.0" y="155.2" class="enz">PCC</text>
+<text x="687.0" y="58" class="nname">Succinyl-CoA</text>
+<text x="687.0" y="71" class="niso">M+3</text>
+<line x1="646" y1="208" x2="728" y2="208" class="axis"/>
+<rect x="654" y="145.8" width="26" height="62.2" class="tot-ile nt"/>
+<rect x="654" y="205.9" width="26" height="2.1" class="lab-ile"/>
+<rect x="654" y="145.8" width="26" height="62.2" class="outl-ile nt"/>
+<line x1="667.0" y1="142.1" x2="667.0" y2="149.5" class="ebar"/>
+<line x1="663.0" y1="142.1" x2="671.0" y2="142.1" class="ebar"/>
+<circle cx="658.6" cy="141.5" r="1.8" class="dot nt"/>
+<circle cx="662.8" cy="154.1" r="1.8" class="dot nt"/>
+<circle cx="667.0" cy="146.2" r="1.8" class="dot nt"/>
+<circle cx="671.2" cy="153.1" r="1.8" class="dot nt"/>
+<circle cx="675.4" cy="134.1" r="1.8" class="dot nt"/>
+<text x="667.0" y="127.1" class="bval">1.00</text>
+<text x="667.0" y="220" class="xlab">shNT</text>
+<rect x="694" y="139.2" width="26" height="68.8" class="tot-ile kd"/>
+<rect x="694" y="206.7" width="26" height="1.3" class="lab-ile"/>
+<rect x="694" y="139.2" width="26" height="68.8" class="outl-ile kd"/>
+<line x1="707.0" y1="132.2" x2="707.0" y2="146.2" class="ebar"/>
+<line x1="703.0" y1="132.2" x2="711.0" y2="132.2" class="ebar"/>
+<circle cx="698.6" cy="132.1" r="1.8" class="dot kd"/>
+<circle cx="702.8" cy="119.9" r="1.8" class="dot kd"/>
+<circle cx="707.0" cy="148.0" r="1.8" class="dot kd"/>
+<circle cx="711.2" cy="135.5" r="1.8" class="dot kd"/>
+<circle cx="715.4" cy="160.6" r="1.8" class="dot kd"/>
+<text x="707.0" y="112.9" class="bval">1.11</text>
+<text x="707.0" y="220" class="xlab">shBCAT1</text>
+<text x="687.0" y="235" class="fc ns">pool ×1.11<tspan class="pvin" dx="5">p 0.438</tspan></text>
+<text x="687.0" y="249" class="frac">labelled 3.5% → 2.0%<tspan class="pvin" dx="5">p 0.004</tspan></text>
+<text x="939.0" y="58" class="nname">HMG-CoA cytosolic</text>
+<text x="939.0" y="71" class="niso">M+2</text>
+<line x1="898" y1="208" x2="980" y2="208" class="axis"/>
+<rect x="906" y="145.8" width="26" height="62.2" class="tot-ile nt"/>
+<rect x="906" y="206.4" width="26" height="1.6" class="lab-ile"/>
+<rect x="906" y="145.8" width="26" height="62.2" class="outl-ile nt"/>
+<line x1="919.0" y1="141.2" x2="919.0" y2="150.4" class="ebar"/>
+<line x1="915.0" y1="141.2" x2="923.0" y2="141.2" class="ebar"/>
+<circle cx="910.6" cy="153.6" r="1.8" class="dot nt"/>
+<circle cx="914.8" cy="159.8" r="1.8" class="dot nt"/>
+<circle cx="919.0" cy="137.4" r="1.8" class="dot nt"/>
+<circle cx="923.2" cy="140.6" r="1.8" class="dot nt"/>
+<circle cx="927.4" cy="137.6" r="1.8" class="dot nt"/>
+<text x="919.0" y="130.4" class="bval">1.00</text>
+<text x="919.0" y="220" class="xlab">shNT</text>
+<rect x="946" y="147.7" width="26" height="60.3" class="tot-ile kd"/>
+<rect x="946" y="207.6" width="26" height="0.4" class="lab-ile"/>
+<rect x="946" y="147.7" width="26" height="60.3" class="outl-ile kd"/>
+<line x1="959.0" y1="145.4" x2="959.0" y2="150.0" class="ebar"/>
+<line x1="955.0" y1="145.4" x2="963.0" y2="145.4" class="ebar"/>
+<circle cx="950.6" cy="152.4" r="1.8" class="dot kd"/>
+<circle cx="954.8" cy="146.4" r="1.8" class="dot kd"/>
+<circle cx="959.0" cy="149.5" r="1.8" class="dot kd"/>
+<circle cx="963.2" cy="139.5" r="1.8" class="dot kd"/>
+<circle cx="967.4" cy="150.5" r="1.8" class="dot kd"/>
+<text x="959.0" y="132.5" class="bval">0.97</text>
+<text x="959.0" y="220" class="xlab">shBCAT1</text>
+<text x="939.0" y="235" class="fc ns">pool ×0.97<tspan class="pvin" dx="5">p 0.723</tspan></text>
+<text x="939.0" y="249" class="frac">labelled 2.5% → 0.6%<tspan class="pvin" dx="5">p 1.3e−4</tspan></text>
+<rect x="0" y="298" width="1180" height="236" rx="4" class="band"/>
+<text x="16" y="288" class="lane t-val">[U-¹³C₅,¹⁵N]valine<tspan class="lanesub" dx="12">isobutyryl → 3-HIB → MMSA → propionyl</tspan></text>
+<line x1="120" y1="474" x2="120" y2="364" class="axis"/>
+<line x1="117" y1="474.0" x2="123" y2="474.0" class="axis"/>
+<text x="114" y="477.0" class="ytick">0.0</text>
+<line x1="117" y1="449.4" x2="123" y2="449.4" class="axis"/>
+<text x="114" y="452.4" class="ytick">0.5</text>
+<line x1="117" y1="424.7" x2="123" y2="424.7" class="axis"/>
+<text x="114" y="427.7" class="ytick">1.0</text>
+<line x1="117" y1="400.1" x2="123" y2="400.1" class="axis"/>
+<text x="114" y="403.1" class="ytick">1.5</text>
+<text x="114" y="358" class="unit">pool, shNT = 1</text>
+<text x="183.0" y="324" class="nname">C4-acyl-CoA</text>
+<text x="183.0" y="337" class="niso">M+4  isobutyryl</text>
+<line x1="142" y1="474" x2="224" y2="474" class="axis"/>
+<rect x="150" y="424.7" width="26" height="49.3" class="tot-val nt"/>
+<rect x="150" y="471.1" width="26" height="2.9" class="lab-val"/>
+<rect x="150" y="424.7" width="26" height="49.3" class="outl-val nt"/>
+<line x1="163.0" y1="419.4" x2="163.0" y2="430.1" class="ebar"/>
+<line x1="159.0" y1="419.4" x2="167.0" y2="419.4" class="ebar"/>
+<circle cx="154.6" cy="406.7" r="1.8" class="dot nt"/>
+<circle cx="158.8" cy="418.2" r="1.8" class="dot nt"/>
+<circle cx="163.0" cy="431.0" r="1.8" class="dot nt"/>
+<circle cx="167.2" cy="435.2" r="1.8" class="dot nt"/>
+<circle cx="171.4" cy="432.6" r="1.8" class="dot nt"/>
+<text x="163.0" y="399.7" class="bval">1.00</text>
+<text x="163.0" y="486" class="xlab">shNT</text>
+<rect x="190" y="399.3" width="26" height="74.7" class="tot-val kd"/>
+<rect x="190" y="471.5" width="26" height="2.5" class="lab-val"/>
+<rect x="190" y="399.3" width="26" height="74.7" class="outl-val kd"/>
+<line x1="203.0" y1="395.1" x2="203.0" y2="403.5" class="ebar"/>
+<line x1="199.0" y1="395.1" x2="207.0" y2="395.1" class="ebar"/>
+<circle cx="194.6" cy="393.4" r="1.8" class="dot kd"/>
+<circle cx="198.8" cy="389.5" r="1.8" class="dot kd"/>
+<circle cx="203.0" cy="395.7" r="1.8" class="dot kd"/>
+<circle cx="207.2" cy="405.8" r="1.8" class="dot kd"/>
+<circle cx="211.4" cy="412.2" r="1.8" class="dot kd"/>
+<text x="203.0" y="382.5" class="bval">1.52</text>
+<text x="203.0" y="486" class="xlab">shBCAT1</text>
+<text x="183.0" y="501" class="fc up">pool ×1.52<tspan class="pvin" dx="5">p 0.006</tspan></text>
+<text x="183.0" y="515" class="frac">labelled 6.2% → 3.5%<tspan class="pvin" dx="5">p 0.024</tspan></text>
+<path d="M 234 427.2 L 379 427.2" class="arr"/>
+<path d="M 379 423.59999999999997 L 386 427.2 L 379 430.8 Z" class="ahead"/>
+<text x="310.0" y="421.2" class="enz">ALDH6A1</text>
+<text x="435.0" y="324" class="nname">Propionyl-CoA</text>
+<text x="435.0" y="337" class="niso">M+3</text>
+<line x1="394" y1="474" x2="476" y2="474" class="axis"/>
+<rect x="402" y="424.7" width="26" height="49.3" class="tot-val nt"/>
+<rect x="402" y="473.7" width="26" height="0.3" class="lab-val"/>
+<rect x="402" y="424.7" width="26" height="49.3" class="outl-val nt"/>
+<line x1="415.0" y1="418.3" x2="415.0" y2="431.2" class="ebar"/>
+<line x1="411.0" y1="418.3" x2="419.0" y2="418.3" class="ebar"/>
+<circle cx="406.6" cy="429.2" r="1.8" class="dot nt"/>
+<circle cx="410.8" cy="434.8" r="1.8" class="dot nt"/>
+<circle cx="415.0" cy="432.3" r="1.8" class="dot nt"/>
+<circle cx="419.2" cy="428.0" r="1.8" class="dot nt"/>
+<circle cx="423.4" cy="399.4" r="1.8" class="dot nt"/>
+<text x="415.0" y="392.4" class="bval">1.00</text>
+<text x="415.0" y="486" class="xlab">shNT</text>
+<rect x="442" y="445.9" width="26" height="28.1" class="tot-val kd"/>
+<rect x="442" y="473.8" width="26" height="0.2" class="lab-val"/>
+<rect x="442" y="445.9" width="26" height="28.1" class="outl-val kd"/>
+<line x1="455.0" y1="444.1" x2="455.0" y2="447.6" class="ebar"/>
+<line x1="451.0" y1="444.1" x2="459.0" y2="444.1" class="ebar"/>
+<circle cx="446.6" cy="449.4" r="1.8" class="dot kd"/>
+<circle cx="450.8" cy="448.5" r="1.8" class="dot kd"/>
+<circle cx="455.0" cy="447.8" r="1.8" class="dot kd"/>
+<circle cx="459.2" cy="443.9" r="1.8" class="dot kd"/>
+<circle cx="463.4" cy="439.8" r="1.8" class="dot kd"/>
+<text x="455.0" y="432.8" class="bval">0.57</text>
+<text x="455.0" y="486" class="xlab">shBCAT1</text>
+<text x="435.0" y="501" class="fc dn">pool ×0.57<tspan class="pvin" dx="5">p 0.028</tspan></text>
+<text x="435.0" y="515" class="frac">labelled 0.6% → 0.7%<tspan class="pvin" dx="5">p 0.886</tspan></text>
+<path d="M 486 427.2 L 631 427.2" class="arr"/>
+<path d="M 631 423.59999999999997 L 638 427.2 L 631 430.8 Z" class="ahead"/>
+<text x="562.0" y="421.2" class="enz">PCC</text>
+<text x="687.0" y="324" class="nname">Succinyl-CoA</text>
+<text x="687.0" y="337" class="niso">M+3</text>
+<line x1="646" y1="474" x2="728" y2="474" class="axis"/>
+<rect x="654" y="424.7" width="26" height="49.3" class="tot-val nt"/>
+<rect x="654" y="473.8" width="26" height="0.2" class="lab-val"/>
+<rect x="654" y="424.7" width="26" height="49.3" class="outl-val nt"/>
+<line x1="667.0" y1="412.3" x2="667.0" y2="437.1" class="ebar"/>
+<line x1="663.0" y1="412.3" x2="671.0" y2="412.3" class="ebar"/>
+<circle cx="658.6" cy="385.9" r="1.8" class="dot nt"/>
+<circle cx="662.8" cy="420.0" r="1.8" class="dot nt"/>
+<circle cx="667.0" cy="456.5" r="1.8" class="dot nt"/>
+<circle cx="671.2" cy="445.8" r="1.8" class="dot nt"/>
+<circle cx="675.4" cy="415.5" r="1.8" class="dot nt"/>
+<text x="667.0" y="378.9" class="bval">1.00</text>
+<text x="667.0" y="486" class="xlab">shNT</text>
+<rect x="694" y="403.9" width="26" height="70.1" class="tot-val kd"/>
+<rect x="694" y="473.9" width="26" height="0.1" class="lab-val"/>
+<rect x="694" y="403.9" width="26" height="70.1" class="outl-val kd"/>
+<line x1="707.0" y1="399.1" x2="707.0" y2="408.6" class="ebar"/>
+<line x1="703.0" y1="399.1" x2="711.0" y2="399.1" class="ebar"/>
+<circle cx="698.6" cy="394.6" r="1.8" class="dot kd"/>
+<circle cx="702.8" cy="409.4" r="1.8" class="dot kd"/>
+<circle cx="707.0" cy="402.3" r="1.8" class="dot kd"/>
+<circle cx="711.2" cy="419.1" r="1.8" class="dot kd"/>
+<circle cx="715.4" cy="393.9" r="1.8" class="dot kd"/>
+<text x="707.0" y="386.9" class="bval">1.42</text>
+<text x="707.0" y="486" class="xlab">shBCAT1</text>
+<text x="687.0" y="501" class="fc ns">pool ×1.42<tspan class="pvin" dx="5">p 0.175</tspan></text>
+<text x="687.0" y="515" class="frac">labelled 0.3% → 0.2%<tspan class="pvin" dx="5">p 0.555</tspan></text>
+<rect x="0" y="564" width="1180" height="236" rx="4" class="band"/>
+<text x="16" y="554" class="lane t-leu">[U-¹³C₆,¹⁵N]leucine<tspan class="lanesub" dx="12">isovaleryl → HMG-CoA → acetoacetate</tspan></text>
+<line x1="120" y1="740" x2="120" y2="630" class="axis"/>
+<line x1="117" y1="740.0" x2="123" y2="740.0" class="axis"/>
+<text x="114" y="743.0" class="ytick">0.0</text>
+<line x1="117" y1="712.7" x2="123" y2="712.7" class="axis"/>
+<text x="114" y="715.7" class="ytick">0.5</text>
+<line x1="117" y1="685.4" x2="123" y2="685.4" class="axis"/>
+<text x="114" y="688.4" class="ytick">1.0</text>
+<line x1="117" y1="658.1" x2="123" y2="658.1" class="axis"/>
+<text x="114" y="661.1" class="ytick">1.5</text>
+<text x="114" y="624" class="unit">pool, shNT = 1</text>
+<text x="183.0" y="590" class="nname">C5-acyl-CoA</text>
+<text x="183.0" y="603" class="niso">M+5  isovaleryl</text>
+<line x1="142" y1="740" x2="224" y2="740" class="axis"/>
+<rect x="150" y="685.4" width="26" height="54.6" class="tot-leu nt"/>
+<rect x="150" y="726.9" width="26" height="13.1" class="lab-leu"/>
+<rect x="150" y="685.4" width="26" height="54.6" class="outl-leu nt"/>
+<line x1="163.0" y1="678.9" x2="163.0" y2="691.9" class="ebar"/>
+<line x1="159.0" y1="678.9" x2="167.0" y2="678.9" class="ebar"/>
+<circle cx="154.6" cy="676.7" r="1.8" class="dot nt"/>
+<circle cx="158.8" cy="706.9" r="1.8" class="dot nt"/>
+<circle cx="163.0" cy="686.9" r="1.8" class="dot nt"/>
+<circle cx="167.2" cy="688.6" r="1.8" class="dot nt"/>
+<circle cx="171.4" cy="668.1" r="1.8" class="dot nt"/>
+<text x="163.0" y="661.1" class="bval">1.00</text>
+<text x="163.0" y="752" class="xlab">shNT</text>
+<rect x="190" y="659.4" width="26" height="80.6" class="tot-leu kd"/>
+<rect x="190" y="720.3" width="26" height="19.7" class="lab-leu"/>
+<rect x="190" y="659.4" width="26" height="80.6" class="outl-leu kd"/>
+<line x1="203.0" y1="656.7" x2="203.0" y2="662.1" class="ebar"/>
+<line x1="199.0" y1="656.7" x2="207.0" y2="656.7" class="ebar"/>
+<circle cx="194.6" cy="658.1" r="1.8" class="dot kd"/>
+<circle cx="198.8" cy="651.9" r="1.8" class="dot kd"/>
+<circle cx="203.0" cy="664.5" r="1.8" class="dot kd"/>
+<circle cx="207.2" cy="656.1" r="1.8" class="dot kd"/>
+<circle cx="211.4" cy="666.4" r="1.8" class="dot kd"/>
+<text x="203.0" y="644.9" class="bval">1.48</text>
+<text x="203.0" y="752" class="xlab">shBCAT1</text>
+<text x="183.0" y="767" class="fc up">pool ×1.48<tspan class="pvin" dx="5">p 0.013</tspan></text>
+<text x="183.0" y="781" class="frac">labelled 24.1% → 24.5%<tspan class="pvin" dx="5">p 0.830</tspan></text>
+<path d="M 234 693.2 L 379 693.2" class="arr"/>
+<path d="M 379 689.6 L 386 693.2 L 379 696.8000000000001 Z" class="ahead"/>
+<text x="310.0" y="687.2" class="enz">MCC / AUH</text>
+<text x="435.0" y="590" class="nname">3HB-CoA</text>
+<text x="435.0" y="603" class="niso">M+3  via acetoacetate</text>
+<line x1="394" y1="740" x2="476" y2="740" class="axis"/>
+<rect x="402" y="685.4" width="26" height="54.6" class="tot-leu nt"/>
+<rect x="402" y="736.5" width="26" height="3.5" class="lab-leu"/>
+<rect x="402" y="685.4" width="26" height="54.6" class="outl-leu nt"/>
+<line x1="415.0" y1="681.5" x2="415.0" y2="689.3" class="ebar"/>
+<line x1="411.0" y1="681.5" x2="419.0" y2="681.5" class="ebar"/>
+<circle cx="406.6" cy="684.6" r="1.8" class="dot nt"/>
+<circle cx="410.8" cy="671.7" r="1.8" class="dot nt"/>
+<circle cx="415.0" cy="690.5" r="1.8" class="dot nt"/>
+<circle cx="419.2" cy="695.0" r="1.8" class="dot nt"/>
+<circle cx="423.4" cy="685.3" r="1.8" class="dot nt"/>
+<text x="415.0" y="664.7" class="bval">1.00</text>
+<text x="415.0" y="752" class="xlab">shNT</text>
+<rect x="442" y="717.5" width="26" height="22.5" class="tot-leu kd"/>
+<rect x="442" y="739.1" width="26" height="0.9" class="lab-leu"/>
+<rect x="442" y="717.5" width="26" height="22.5" class="outl-leu kd"/>
+<line x1="455.0" y1="716.4" x2="455.0" y2="718.6" class="ebar"/>
+<line x1="451.0" y1="716.4" x2="459.0" y2="716.4" class="ebar"/>
+<circle cx="446.6" cy="715.3" r="1.8" class="dot kd"/>
+<circle cx="450.8" cy="714.9" r="1.8" class="dot kd"/>
+<circle cx="455.0" cy="718.1" r="1.8" class="dot kd"/>
+<circle cx="459.2" cy="718.6" r="1.8" class="dot kd"/>
+<circle cx="463.4" cy="720.6" r="1.8" class="dot kd"/>
+<text x="455.0" y="707.9" class="bval">0.41</text>
+<text x="455.0" y="752" class="xlab">shBCAT1</text>
+<text x="435.0" y="767" class="fc dn">pool ×0.41<tspan class="pvin" dx="5">p 7.6e−4</tspan></text>
+<text x="435.0" y="781" class="frac">labelled 6.3% → 4.2%<tspan class="pvin" dx="5">p 0.056</tspan></text>
+<text x="687.0" y="590" class="nname">HMG-CoA cytosolic</text>
+<text x="687.0" y="603" class="niso">M+2</text>
+<line x1="646" y1="740" x2="728" y2="740" class="axis"/>
+<rect x="654" y="685.4" width="26" height="54.6" class="tot-leu nt"/>
+<rect x="654" y="737.3" width="26" height="2.7" class="lab-leu"/>
+<rect x="654" y="685.4" width="26" height="54.6" class="outl-leu nt"/>
+<line x1="667.0" y1="678.8" x2="667.0" y2="692.1" class="ebar"/>
+<line x1="663.0" y1="678.8" x2="671.0" y2="678.8" class="ebar"/>
+<circle cx="658.6" cy="709.2" r="1.8" class="dot nt"/>
+<circle cx="662.8" cy="689.4" r="1.8" class="dot nt"/>
+<circle cx="667.0" cy="679.3" r="1.8" class="dot nt"/>
+<circle cx="671.2" cy="670.5" r="1.8" class="dot nt"/>
+<circle cx="675.4" cy="678.9" r="1.8" class="dot nt"/>
+<text x="667.0" y="663.5" class="bval">1.00</text>
+<text x="667.0" y="752" class="xlab">shNT</text>
+<rect x="694" y="693.6" width="26" height="46.4" class="tot-leu kd"/>
+<rect x="694" y="739.0" width="26" height="1.0" class="lab-leu"/>
+<rect x="694" y="693.6" width="26" height="46.4" class="outl-leu kd"/>
+<line x1="707.0" y1="691.0" x2="707.0" y2="696.2" class="ebar"/>
+<line x1="703.0" y1="691.0" x2="711.0" y2="691.0" class="ebar"/>
+<circle cx="698.6" cy="693.7" r="1.8" class="dot kd"/>
+<circle cx="702.8" cy="699.8" r="1.8" class="dot kd"/>
+<circle cx="707.0" cy="695.0" r="1.8" class="dot kd"/>
+<circle cx="711.2" cy="695.4" r="1.8" class="dot kd"/>
+<circle cx="715.4" cy="684.1" r="1.8" class="dot kd"/>
+<text x="707.0" y="677.1" class="bval">0.85</text>
+<text x="707.0" y="752" class="xlab">shBCAT1</text>
+<text x="687.0" y="767" class="fc ns">pool ×0.85<tspan class="pvin" dx="5">p 0.301</tspan></text>
+<text x="687.0" y="781" class="frac">labelled 5.0% → 2.2%<tspan class="pvin" dx="5">p 1.3e−4</tspan></text>
+<line x1="882" y1="340" x2="882" y2="444" class="callrule val"/>
+<text x="896" y="354" class="callt">Entry ester accumulates, propionyl falls</text>
+<text x="896" y="372" class="callb">Isobutyryl-CoA rises ×1.52 (p =</text>
+<text x="896" y="387" class="callb">0.006) while propionyl-CoA halves</text>
+<text x="896" y="402" class="callb">(×0.57, p = 0.028). The constriction</text>
+<text x="896" y="417" class="callb">is at or beyond the 3-HIB / MMSA /</text>
+<text x="896" y="432" class="callb">ALDH6A1 steps, not at valine entry.</text>
+<line x1="882" y1="606" x2="882" y2="710" class="callrule leu"/>
+<text x="896" y="620" class="callt">Same shape on the leucine branch</text>
+<text x="896" y="638" class="callb">Isovaleryl-CoA rises ×1.48 (p =</text>
+<text x="896" y="653" class="callb">0.013) with its labelled fraction</text>
+<text x="896" y="668" class="callb">unchanged (24.1% → 24.5%, p = 0.83).</text>
+<text x="896" y="683" class="callb">The loss appears downstream, at 3HB-</text>
+<text x="896" y="698" class="callb">CoA (×0.41, p = 7.6 × 10⁻⁴).</text>
+</svg></div>
+<div class="legend"><span><span class="sw" style="background:var(--ile)"></span>labelled fraction of pool</span><span><span class="sw" style="background:var(--ile);opacity:.22"></span>unlabelled remainder</span><span><span class="sw hollow" style="border-color:var(--ile)"></span>shNT (solid outline)</span><span><span class="sw hollow" style="border-color:var(--ile);border-style:dashed"></span>shBCAT1 (dashed)</span></div>
+<p class="cap">Pool values ÷ total CoA, scaled so shNT = 1.00 within each node; error bars SEM, dots the five replicates. Labelled height = normalised pool × corrected isotopologue fraction (M+5 for the C5 esters, M+4 isobutyryl, M+3 propionyl / succinyl / 3HB, M+2 HMG). p values are Welch's on the normalised pool and on the labelled fraction respectively.</p>
+
+<h3 style="margin-top:8px">What the three normalisations do to the same ten nodes</h3>
+<div class="tbl"><table>
+<thead><tr><th>Arm</th><th>Node</th><th>raw AUC</th><th>÷ CoASH</th><th>÷ total CoA</th><th>p (pool)</th><th>% labelled, NT → KD</th><th>p (frac)</th></tr></thead>
+<tbody><tr><td class="num">Ile</td><td><strong>C5 (2-methylbutyryl)</strong></td><td class="num r">0.244</td><td class="num g">1.243</td><td class="num y">0.932</td><td class="num">0.336</td><td class="num">33.2 → 32.0</td><td class="num">0.133</td></tr>
+<tr><td class="num">Ile</td><td><strong>Propionyl</strong></td><td class="num r">0.148</td><td class="num r">0.772</td><td class="num r">0.577</td><td class="num">0.003</td><td class="num">21.6 → 16.1</td><td class="num">9.1e−4</td></tr>
+<tr><td class="num">Ile</td><td><strong>Succinyl</strong></td><td class="num r">0.297</td><td class="num g">1.478</td><td class="num y">1.106</td><td class="num">0.438</td><td class="num">3.5 → 2.0</td><td class="num">0.004</td></tr>
+<tr><td class="num">Ile</td><td><strong>HMG (cytosolic)</strong></td><td class="num r">0.248</td><td class="num g">1.295</td><td class="num y">0.969</td><td class="num">0.723</td><td class="num">2.5 → 0.6</td><td class="num">1.3e−4</td></tr>
+<tr><td class="num">Val</td><td><strong>C4 (isobutyryl)</strong></td><td class="num r">0.560</td><td class="num g">2.246</td><td class="num g">1.516</td><td class="num">0.006</td><td class="num">6.2 → 3.5</td><td class="num">0.024</td></tr>
+<tr><td class="num">Val</td><td><strong>Propionyl</strong></td><td class="num r">0.211</td><td class="num r">0.845</td><td class="num r">0.571</td><td class="num">0.028</td><td class="num">0.6 → 0.7</td><td class="num">0.886</td></tr>
+<tr><td class="num">Val</td><td><strong>Succinyl</strong></td><td class="num r">0.544</td><td class="num g">2.173</td><td class="num g">1.424</td><td class="num">0.175</td><td class="num">0.3 → 0.2</td><td class="num">0.555</td></tr>
+<tr><td class="num">Leu</td><td><strong>C5 (isovaleryl)</strong></td><td class="num r">0.411</td><td class="num g">2.377</td><td class="num g">1.477</td><td class="num">0.013</td><td class="num">24.1 → 24.5</td><td class="num">0.830</td></tr>
+<tr><td class="num">Leu</td><td><strong>3HB</strong></td><td class="num r">0.112</td><td class="num r">0.663</td><td class="num r">0.412</td><td class="num">7.6e−4</td><td class="num">6.3 → 4.2</td><td class="num">0.056</td></tr>
+<tr><td class="num">Leu</td><td><strong>HMG (cytosolic)</strong></td><td class="num r">0.234</td><td class="num g">1.300</td><td class="num y">0.850</td><td class="num">0.301</td><td class="num">5.0 → 2.2</td><td class="num">1.3e−4</td></tr></tbody></table></div>
+<p>Read across any row and the denominator is doing all the work. Raw AUC says everything collapses — that is just the harvest. ÷CoASH says seven of ten nodes <em>rise</em>, several above 2-fold — that is the CoASH drop being divided out twice. ÷total CoA sits between them and is the only version where the direction is set by composition rather than by the denominator's own behaviour.</p>
+</section>
+
+<section>
+<h2>4 · What to claim from version 2</h2>
+<div class="cards">
+<div class="card"><h3 class="g">Pool: propionyl-CoA, both entry arms</h3><p>Propionyl-CoA's normalised pool falls to <strong>0.58 in the Ile arm (p = 0.0027)</strong> and <strong>0.57 in the Val arm (p = 0.028)</strong> — the same magnitude from two independent tracers, and it matches the composition analysis in §2. This is the strongest single statement in the figure.</p></div>
+<div class="card"><h3 class="g">Flux: the labelled fraction falls further than the pool</h3><p>In the Ile arm the labelled propionyl-CoA fraction drops 21.6% → 16.1% (p = 0.0009) <em>on top of</em> the pool halving, and downstream the drop is steeper still: succinyl M+3 3.49% → 1.97% (p = 0.0039), HMG M+2 2.49% → 0.63% (p = 1.3 × 10⁻⁴). Entry and exit both fall, so this is reduced throughput, not a backed-up pool.</p></div>
+<div class="card"><h3 class="y">Entry esters are NOT down</h3><p>C5 in the Ile arm is flat (×0.93, p = 0.34) and C5 in the Leu arm actually rises (×1.48, p = 0.013), as does C4 in the Val arm (×1.52, p = 0.0064). The knockdown constricts the step <em>after</em> the branched-chain ester, not the ester itself — consistent with BCAT1 acting on transamination upstream and the ester pool being buffered.</p></div>
+<div class="card"><h3 class="r">Leave succinyl pool out</h3><p>Succinyl's normalised pool is ×1.11 (p = 0.44) in the Ile arm and ×1.42 (p = 0.18) in the Val arm — both non-significant, and its share rises by anything from +0.14 to +1.45 log₂ units depending on which arm you look at. Its <em>labelled fraction</em> is solid; its pool is not. Report the fraction, not the pool.</p></div>
+</div>
+<p class="warnbox">For the Methods: state the denominator explicitly — "acyl-CoA abundances were normalised to the total CoA pool (free CoASH plus all detected acyl-CoA species) within each sample" — and say why, i.e. that free CoASH itself changes as a fraction of the pool under BCAT1 knockdown (5.52% → 3.71%, p = 1.5 × 10⁻⁵) and is therefore unsuitable as a reference. Reviewers of a Cell paper will ask.</p>
+</section>
+
+<footer><p class="cap">Generated from <code>Snyder_2026summary.xlsx</code> sheet <code>240911</code>, Sum(Peak Area) block (rows 163–237) for abundances and the natural-abundance-corrected MIDs from the enrichment block (rows 85–159). Correction by non-negative least squares against the DIPGXIII unlabelled control. Scripts: <code>kd_norm.py</code>, <code>s4v2.py</code>, <code>prep10.py</code>.</p></footer>
+</div>

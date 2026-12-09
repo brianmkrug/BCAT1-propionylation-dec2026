@@ -1,0 +1,83 @@
+<title>BCAA Carbon Atom Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --fg:#1d2420; --muted:#5d6862; --line:#d5dbd7;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1b211e; --fg:#e4e9e6; --muted:#9aa59f; --line:#323b36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1b211e; --fg:#e4e9e6; --muted:#9aa59f; --line:#323b36; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:32px 56px;display:grid;gap:34px}
+h1{font-family:var(--display);font-weight:650;font-size:2rem;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;max-width:74ch}
+.lede{color:var(--muted);margin-top:8px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:12px}
+.cap{font-size:13px;color:var(--muted);max-width:80ch}
+/* the figure itself is always white — it is a journal figure, not page chrome */
+.mapframe{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.mapframe svg{display:block;min-width:1060px;width:100%;height:auto}
+svg{--fk:#111111; --fm:#555555; --fl:#111111;
+    --k27m:#c0392b; --ko:#2166ac; --ile:#D97706; --val:#7B2D8E; --leu:#1B7837; --grey:#8a8a8a}
+svg .figbg{fill:#ffffff}
+svg .palab{font-family:var(--display);font-size:19px;font-weight:700;fill:var(--fk)}
+svg .sec{font-family:var(--display);font-size:15px;font-weight:600;fill:var(--fk)}
+svg .secsub{font-family:var(--mono);font-size:11px;font-weight:400;fill:var(--fm)}
+svg .credit{font-family:var(--body);font-size:10px;fill:var(--fm);font-style:italic}
+svg .frame{fill:none;stroke:var(--fl);stroke-width:1}
+svg .coldiv{stroke:var(--fl);stroke-width:.7;opacity:.45}
+svg .aatitle{font-family:var(--display);font-size:16px;font-weight:700;text-anchor:middle}
+svg .t-ile{fill:var(--ile)} svg .t-val{fill:var(--val)} svg .t-leu{fill:var(--leu)}
+svg .aasub{font-family:var(--mono);font-size:10px;font-weight:400;fill:var(--fm)}
+svg .bond{stroke:var(--fm);stroke-width:1.7}
+svg .atom-ile{fill:var(--ile);stroke:var(--fl);stroke-width:.8}
+svg .atom-val{fill:var(--val);stroke:var(--fl);stroke-width:.8}
+svg .atom-leu{fill:var(--leu);stroke:var(--fl);stroke-width:.8}
+svg .atom-co2{fill:var(--grey);stroke:var(--fl);stroke-width:.8}
+svg .atom-open{fill:#ffffff;stroke:var(--fl);stroke-width:1.3}
+svg .anum{font-family:var(--mono);font-size:7.5px;font-weight:600;text-anchor:middle}
+svg .anum.on{fill:#ffffff} svg .anum.off{fill:var(--fk)}
+svg .coa{font-family:var(--mono);font-size:8.5px;fill:var(--fm);text-anchor:end}
+svg .molname{font-family:var(--body);font-size:11.5px;font-weight:600;fill:var(--fk);text-anchor:middle}
+svg .molsub{font-family:var(--mono);font-size:9.5px;fill:var(--fm);text-anchor:middle}
+svg .parr{stroke:var(--fm);stroke-width:1.5;fill:none}
+svg .parr.thin{stroke-width:1.1}
+svg .ahead{fill:var(--fm)}
+svg .penz{font-family:var(--body);font-size:10px;font-style:italic;fill:var(--fk)}
+svg .penz2{font-family:var(--body);font-size:10.5px;font-style:italic;fill:var(--fm)}
+svg .co2t{font-family:var(--mono);font-size:9.5px;fill:var(--fm);text-anchor:middle}
+svg .co2n{font-family:var(--mono);font-size:8px;fill:var(--fm);text-anchor:middle}
+svg .scissor{stroke:var(--fk);stroke-width:1.6;stroke-dasharray:3 2.5}
+/* panel b */
+svg .lane{font-family:var(--display);font-weight:650;font-size:16px}
+svg .ntitle{font-family:var(--body);font-size:12px;font-weight:600;fill:var(--fk);text-anchor:middle}
+svg .niso{font-family:var(--mono);font-size:9.5px;fill:var(--fm);text-anchor:middle}
+svg .bar-k{fill:var(--k27m);stroke:var(--fl);stroke-width:.9}
+svg .bar-o{fill:var(--ko);stroke:var(--fl);stroke-width:.9}
+svg .ebar{stroke:var(--fk);stroke-width:1}
+svg .pt{fill:#ffffff;stroke:var(--fk);stroke-width:.85}
+svg .tick{stroke:var(--fl);stroke-width:1}
+svg .tlab{font-family:var(--mono);font-size:9.5px;fill:var(--fk);text-anchor:end}
+svg .ylab{font-family:var(--body);font-size:11.5px;fill:var(--fk);text-anchor:middle}
+svg .xlab{font-family:var(--mono);font-size:9px;fill:var(--fk);text-anchor:middle}
+svg .glab{font-family:var(--body);font-size:10.5px;font-weight:600;fill:var(--fk);text-anchor:middle}
+svg .pv{font-family:var(--body);font-size:9.5px;fill:var(--fk);text-anchor:middle}
+svg .pv.ns{fill:var(--fm)}
+svg .noise{stroke:var(--grey);stroke-width:1;stroke-dasharray:3 3}
+svg .nd{font-family:var(--mono);font-size:9.5px;fill:var(--fm);text-anchor:middle}
+svg .lgt{font-family:var(--body);font-size:10.5px;fill:var(--fk)}
+</style>
+<style>
+svg .tick.minor{stroke-width:.7;opacity:.75}
+svg .pt.below{fill:#ffffff;stroke:var(--fm);stroke-width:.7}
+svg .niso{font-size:9px}
+svg .xlab{font-size:8.5px}
+svg .glab{font-size:10px}
+</style>
+<style>
+svg .subnoise{fill:#111111;fill-opacity:.055;stroke:none}
+</style>

@@ -1,0 +1,139 @@
+<div class="wrap">
+<header>
+<h1>What survives in the BCAA tracer data</h1>
+<p class="lede">Audit of both Snyder-lab batches (240312 and 240911) re-corrected from raw AUC: what the two batches cover, which isotopologues clear the noise floor, what has to be dropped, and the K27M-versus-KO numbers that are safe to publish.</p>
+<p class="meta">125 samples · 13 acyl-CoA channels · 2 cell lines · 4 independent K27M/KO comparisons · n = 5 per group</p>
+</header>
+
+<section>
+<h2>1. Scope, and whether the numbers hold up</h2>
+<p>The two batches are complementary rather than duplicates, and together they give something the 240911 data alone could not: <strong>isoleucine and valine with matched K27M/KO pairs in both cell lines</strong>.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Batch</th><th>Lines</th><th>Tracers</th><th>Genotype pairs</th><th>Unlabelled controls</th><th>Enrichment supplied for</th></tr></thead>
+<tbody>
+<tr><td class="num">240312</td><td>BT245, DIPGXIII</td><td>Ile, Val</td><td>K27M vs KO, both lines</td><td>K27M only, both lines</td><td>8 species (+ Valeryl, no Glutaryl)</td></tr>
+<tr><td class="num">240911</td><td>DIPGXIII, BT245</td><td>Leu, Ile, Val</td><td>K27M vs KO (±DM, ±HPLM, ±shBCAT1)</td><td>DIPGXIII K27M only</td><td>8 species (+ Glutaryl, no Valeryl)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>The calculations check out.</strong> I re-derived every isotopologue distribution independently from the raw AUC — non-negative least squares against the measured unlabelled-control MID, per batch and per cell line — and compared it to the supplied enrichment: Pearson r = 0.941 over 4,025 values, median absolute difference 0.09 pp (240911) and 0.33 pp (240312). The natural-abundance reference itself is internally consistent: unlabelled propionyl-, succinyl- and acetyl-CoA all give M0 ≈ 73%, M1 ≈ 21%, M2 ≈ 4–5% in every batch and line, which is what a 21-carbon CoA thioester should give. The 87 values that disagree by more than 4 pp are almost all Valeryl-CoA in 240312 and 3HB-CoA — the two channels the noise analysis independently flags.</p>
+<p class="okbox">No correction needs redoing. The published Figure 4 values stand.</p>
+</section>
+
+<section>
+<h2>2. The noise floor, and what to drop</h2>
+<p>The unlabelled controls give a direct empirical noise floor: after correction they should read M0 = 100 and nothing else, so whatever appears above zero is the measurement's own error. Taking mean + 2 SD across M1–M5 as a 95% ceiling per species per batch:</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Species</th><th>Noise ceiling 240312</th><th>Noise ceiling 240911</th><th>Median abundance (AUC)</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>3HMG-CoA</td><td class="num">0.71%</td><td class="num">0.17%</td><td class="num">14–21 M</td><td><span class="pill g">publish</span></td></tr>
+<tr><td>Acetyl-CoA</td><td class="num">0.67%</td><td class="num">0.43%</td><td class="num">43–171 M</td><td><span class="pill g">publish</span></td></tr>
+<tr><td>Butyryl-CoA <span class="meta">(incl. isobutyryl)</span></td><td class="num">0.56%</td><td class="num">0.38%</td><td class="num">6.5–8.0 M</td><td><span class="pill g">publish</span></td></tr>
+<tr><td>Succinyl-CoA</td><td class="num">0.45%</td><td class="num">0.48%</td><td class="num">2.6–14.8 M</td><td><span class="pill g">publish</span></td></tr>
+<tr><td>Glutaryl-CoA</td><td class="num">0.87%</td><td class="num">0.46%</td><td class="num">2.0–6.7 M</td><td><span class="pill g">publish</span></td></tr>
+<tr><td>Malonyl-CoA</td><td class="num">1.92%</td><td class="num">0.67%</td><td class="num">2.0–5.7 M</td><td><span class="pill y">240911 only</span></td></tr>
+<tr><td>Propionyl-CoA</td><td class="num">1.07%</td><td class="num">0.98%</td><td class="num">0.7–3.9 M</td><td><span class="pill g">publish</span> <span class="meta">— floor ≈ 1%</span></td></tr>
+<tr><td>Valeryl-CoA <span class="meta">(incl. 2-methylbutyryl, isovaleryl)</span></td><td class="num">6.31%</td><td class="num">1.06%</td><td class="num">2.1–2.8 M</td><td><span class="pill y">240911 DIPGXIII only</span></td></tr>
+<tr><td>3HB-CoA</td><td class="num">1.57%</td><td class="num">1.51%</td><td class="num">0.25–1.1 M</td><td><span class="pill y">borderline</span></td></tr>
+<tr><td>Acetoacetyl-CoA</td><td class="num">7.27%</td><td>—</td><td class="num">1.5 M</td><td><span class="pill r">drop</span></td></tr>
+<tr><td>Lactyl-CoA</td><td class="num">16.4%</td><td>—</td><td class="num">0.10 M</td><td><span class="pill r">drop</span></td></tr>
+<tr><td>2M2PE-CoA</td><td class="num">35.2%</td><td>—</td><td class="num">0.73 M</td><td><span class="pill r">drop</span></td></tr>
+<tr><td>Crotonoyl-CoA</td><td class="num">80.7%</td><td>—</td><td class="num">4.7 M</td><td><span class="pill r">drop</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>The four drops are unambiguous: in unlabelled cells, crotonoyl-CoA reads up to 99% "labelled" and 2M2PE-CoA up to 57%. These channels are measuring something other than the metabolite. Valeryl-CoA in 240312 is a softer version of the same problem — it shows M+8 at 35% in unlabelled-equivalent samples, and a C5 acyl chain cannot carry eight ¹³C. <strong>Report the C5 channel from 240911 DIPGXIII only, and only M+5.</strong></p>
+<p class="warnbox">Practical rule for the figure: <strong>1.0% is the honest limit of quantitation</strong> for the good species, 2.0% if you want to be conservative. Anything below that gets reported as "not detected", not as a small number.</p>
+</section>
+
+<section>
+<h2>3. The M+1 question, settled — and I had the mechanism wrong</h2>
+<p>I previously suggested the uniform M+1 came from ¹⁵N on the CoA moiety, since leucine was the only ¹⁵N-labelled tracer. <strong>The 240312 batch falsifies that.</strong> That batch contains no leucine and therefore no ¹⁵N anywhere, yet [U-¹³C₅]valine — ¹³C only — produces the same uniform M+1 across every species, in both cell lines and both genotypes, at 2× the isoleucine level. Four tests, all from data you already have:</p>
+<div class="cards">
+<div class="card">
+<h3>It is one shared source</h3>
+<p>Across 22 independent conditions, M+1 in six chemically unrelated species is predicted by acetyl-CoA M+1: r = 0.93–0.97 (3HMG 0.963, butyryl 0.960, glutaryl 0.948, malonyl 0.930, propionyl 0.971, succinyl 0.938). Six separate pathways cannot all track acetyl-CoA unless they are drawing from one common labelled pool.</p>
+</div>
+<div class="card">
+<h3>It is real, not an artefact</h3>
+<p>Unlabelled controls give M+1 of 0.1–0.9%, so values of 5–14% are not correction residue. And BCAT1 knockdown collapses it: leucine 6.29 → 2.28 (36% retained, p = 0.004), valine 3.41 → 1.08 (32% retained, p = 0.020). It is genuinely tracer-derived carbon.</p>
+</div>
+<div class="card">
+<h3>But it is not skeleton carbon</h3>
+<p>It appears in propionyl-CoA with the leucine tracer and in glutaryl-CoA with all tracers — species that cannot receive a single carbon from those amino acids by any route. This is recycled one-carbon label: ¹³CO₂ released at BCKDH re-fixed by carboxylases, plus TCA scrambling of labelled two- and three-carbon units back out through citrate.</p>
+</div>
+<div class="card bad">
+<h3>And it would wreck a sum</h3>
+<p>In 11 of 25 conditions M+1 exceeds the actual skeleton isotopologue in the same species. With valine or leucine, propionyl-CoA M+1 runs 3.6–6.7% against an M+3 of 0.0–0.8%. A "total enrichment" bar would be reporting almost entirely recycled carbon.</p>
+</div>
+</div>
+<p class="okbox"><strong>Recommendation: yes, drop M+1 — for every tracer, including isoleucine.</strong> Report the skeleton isotopologue only (M+3 for propionyl and succinyl, M+5 for the C5 esters, M+4 for isobutyryl, M+2 for the acetyl-derived species), and state in the Methods that M+1 was excluded because it is dominated by recycled ¹³CO₂ and TCA-derived label rather than intact BCAA carbon. Isoleucine's M+1 sits at 0.3–1.0%, i.e. at the noise floor, so dropping it costs nothing and removes the inconsistency of excluding it for two tracers but not the third.</p>
+<p>There is an upside worth a sentence in the Discussion: because M+1 is the recycling signature, its magnitude is itself informative. Isoleucine's near-zero M+1 against leucine's 6–14% says isoleucine carbon is <em>not</em> being burned to CO₂ — it is retained as intact three-carbon units. That is the metabolic shape your model needs, measured independently of the propionyl-CoA numbers.</p>
+</section>
+
+<section>
+<h2>4. The three branches, quantified</h2>
+<div class="mapframe">
+SVGHERE
+</div>
+<div class="legend" style="margin-top:12px">
+<span><i class="sw" style="background:var(--ile)"></i>DIPGXIII K27M</span>
+<span><i class="sw hollow" style="border-color:var(--ile)"></i>DIPGXIII KO</span>
+<span><i class="sw gh" style="background:var(--ile)"></i>BT245 K27M</span>
+<span><i class="sw hollow gh" style="border-color:var(--ile)"></i>BT245 KO</span>
+<span><i class="sw" style="background:none;border-bottom:2px dashed var(--warn);height:0"></i>1.0% noise floor</span>
+<span>*** p&lt;0.001 &nbsp; ** p&lt;0.01 &nbsp; * p&lt;0.05 &nbsp;(DIPGXIII | BT245)</span>
+</div>
+<p class="cap">Bars are mean natural-abundance-corrected enrichment of the skeleton isotopologue, error bars SD, n = 5. Isoleucine and valine from batch 240312; leucine from batch 240911. Values at or below the noise floor are drawn but labelled as not detected.</p>
+</section>
+
+<section>
+<h2>5. What is safe to publish</h2>
+<p>Ranked by how much independent support each claim has.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Claim</th><th>Support</th><th>Numbers</th><th>Strength</th></tr></thead>
+<tbody>
+<tr><td><strong>K27M increases isoleucine→propionyl-CoA</strong></td><td>4 independent comparisons, 2 lines, 2 batches, 2 media</td><td class="num">FC 1.47 / 1.66 / 2.27 / 4.12<br>all q ≤ 0.001</td><td><span class="pill g">headline</span></td></tr>
+<tr><td><strong>K27M increases onward conversion to succinyl-CoA</strong></td><td>4 comparisons, same design</td><td class="num">FC 2.70 / 3.28 / 3.42 / 5.70<br>q 0.001–0.033</td><td><span class="pill g">headline</span></td></tr>
+<tr><td><strong>K27M raises the conversion <em>fraction</em>, not just the pool</strong></td><td>per-replicate succinyl÷propionyl ratio, 3 comparisons</td><td class="num">2.53× / 2.30× / 1.90×<br>Fisher combined p = 1.1e-4</td><td><span class="pill g">solid</span></td></tr>
+<tr><td><strong>Valine carbon does not reach propionyl-CoA</strong></td><td>2 lines × 2 genotypes × 2 batches</td><td class="num">M+3 = 0.00–0.77%, all ≤ noise</td><td><span class="pill g">solid</span></td></tr>
+<tr><td><strong>Mitochondrial (leucine-derived) HMG-CoA is undetectable</strong></td><td>both lines, both genotypes</td><td class="num">M+5 = 0.02–0.38%</td><td><span class="pill g">solid</span></td></tr>
+<tr><td><strong>K27M increases leucine→cytosolic HMG-CoA and ketone recycling</strong></td><td>DIPGXIII clear; BT245 same direction, n.s.</td><td class="num">3HMG M+2 1.94×, p=4e-4<br>3HB M+3 8.9×, p=0.011</td><td><span class="pill y">supporting</span></td></tr>
+<tr><td><strong>The K27M effect is downstream of the C5 intermediate</strong></td><td>DIPGXIII C5 M+5 flat (1.10, 1.00, 1.00 n.s.) while propionyl rises</td><td class="num">localises the effect to thiolysis, not BCAT/BCKDH</td><td><span class="pill y">supporting</span></td></tr>
+<tr><td>Valine entry is <em>higher</em> in KO</td><td>DIPGXIII only; BT245 flat and near noise</td><td class="num">isobutyryl M+4 16.6 vs 7.5</td><td><span class="pill y">line-specific</span></td></tr>
+<tr><td>Anything from M+1</td><td>—</td><td class="num">—</td><td><span class="pill r">do not report</span></td></tr>
+<tr><td>Anything from crotonoyl, 2M2PE, lactyl, acetoacetyl-CoA</td><td>—</td><td class="num">noise ceilings 7–81%</td><td><span class="pill r">do not report</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>6. Where this changes the model</h2>
+<p>Three revisions, one of them material.</p>
+<ol>
+<li><strong>The "retained, not oxidised" framing needs softening.</strong> From the shNT data alone the succinyl÷propionyl ratio of 0.16 looked like propionyl-CoA being held back from anaplerosis. With the KO comparison, that ratio is roughly double in K27M (0.16 vs 0.07 in DIPGXIII; 0.26 vs 0.10 in BT245). K27M increases both the propionyl-CoA label and the proportion carried onward. The accurate statement is that K27M <em>raises isoleucine flux through the whole propiogenic arm</em>, with the largest absolute gain at propionyl-CoA and the largest fold-change at succinyl-CoA. Most of the labelled propionyl-CoA still does not convert — 74–85% of it — so a pool genuinely accumulates, but it is not accumulating because conversion is blocked.</li>
+<li><strong>The valine block is genotype-independent.</strong> In DIPGXIII KO, twice as much valine enters the pathway (isobutyryl M+4 16.6% vs 7.5%) and still nothing appears as propionyl-CoA. So the ALDH6A1 step is shut in both genotypes, and the K27M effect on valine is at entry, not at the block. This makes the ALDH6A1 connection a property of the lines rather than of H3K27M — which is still interesting, but it is not a K27M mechanism and should not be written as one.</li>
+<li><strong>The C5 node is not where K27M acts.</strong> In DIPGXIII the C5 ester is identical between genotypes across all three comparisons, while propionyl-CoA rises 1.5–1.7×. BT245 differs (C5 is 1.8× higher in K27M), so this is line-specific, but in DIPGXIII it localises the K27M effect to the thiolytic step rather than to transamination or BCKDH. Worth one sentence; it pre-empts the obvious reviewer question about why BCAT1 knockdown moves propionyl-CoA without moving the proximal pool.</li>
+</ol>
+</section>
+
+<section>
+<h2>7. What to put in the figure</h2>
+<ul>
+<li><strong>Primary panel:</strong> propionyl-CoA M+3 and succinyl-CoA M+3 from [U-¹³C₆]isoleucine, K27M vs KO, as four side-by-side comparisons (BT245, DIPGXIII, DIPGXIII-DMEM, DIPGXIII-HPLM). This is the strongest thing in the dataset and it replicates across batches, lines and media. Welch t-test with BH correction within panel, as you already do.</li>
+<li><strong>Second panel:</strong> the per-replicate succinyl÷propionyl ratio. It is the cleanest expression of the conversion claim, it is internally controlled, and it removes the pool-size confound that a reviewer would otherwise raise.</li>
+<li><strong>Third panel:</strong> the three-branch comparison at matched nodes, M+1 excluded, with the noise floor drawn as a line. Showing valine and leucine failing to reach propionyl-CoA is what makes the isoleucine result specific rather than generic BCAA catabolism.</li>
+<li><strong>Axis label:</strong> "molar enrichment (%)" with the isotopologue named on each bar group. Do not use "total enrichment" or sum isotopologues.</li>
+<li><strong>Methods sentence:</strong> state the 1:1 tracer-to-unlabelled dilution (so 50% is the attainable ceiling), the natural-abundance correction, the exclusion of M+1, and the 1% limit of quantitation derived from unlabelled controls.</li>
+<li><strong>Relabel the C4 and C5 channels</strong> as "C4-acyl-CoA (incl. isobutyryl)" and "C5-acyl-CoA (incl. 2-methylbutyryl / isovaleryl)" unless the chromatography resolves the isomers. As straight-chain names they invite a wrong reading, and leucine labels the C5 channel nearly as hard as isoleucine does.</li>
+</ul>
+</section>
+
+<footer>
+<p class="meta">All values re-derived from the raw AUC in the attached workbook by non-negative least squares against batch- and line-matched unlabelled-control MIDs; agreement with the supplied enrichment r = 0.941, median |Δ| 0.09–0.33 pp. Statistics are Welch unequal-variance t-tests with Benjamini–Hochberg correction within comparison family; n = 5 per group throughout.</p>
+</footer>
+</div>

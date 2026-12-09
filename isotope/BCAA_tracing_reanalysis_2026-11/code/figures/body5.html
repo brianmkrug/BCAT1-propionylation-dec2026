@@ -1,0 +1,69 @@
+<div class="wrap">
+<header>
+<h1>Where propionyl-CoA sits in the pool</h1>
+<p class="lede">Composition of the measured acyl-CoA signal in whole-cell DIPGXIII lysate, shNT versus shBCAT1. Because composition is a ratio, it cancels the cell-input difference entirely — this is the one abundance view your lower shBCAT1 harvest does not compromise.</p>
+<p class="meta">Batch 240911 · DIPGXIII K27M-shNT vs K27M-shBCAT1 · n = 15 per arm (3 tracer groups × 5) · mean of per-sample shares · valeryl-CoA excluded</p>
+</header>
+
+<section>
+<div class="mapframe">
+SVGHERE
+</div>
+</section>
+
+<section>
+<h2>The honest limit of this chart</h2>
+<p class="warnbox"><strong>These are shares of peak area, not shares of moles.</strong> Different acyl-CoAs ionise with different efficiencies, so a species can occupy a large arc because it ionises well, not because there is more of it. The internal evidence is right here: 3HMG-CoA takes 27% of the signal while succinyl-CoA takes 3%. Published SILEC-quantified whole-cell data from the Snyder lab itself puts acetyl-CoA, succinyl-CoA and CoASH as the most abundant species, with HMG-CoA minor. The donut disagrees with that ordering, which tells you the ordering here is an ionisation artefact.</p>
+<p>So the chart supports two kinds of statement and not a third:</p>
+<div class="cards">
+<div class="card">
+<h3><span class="pill g">Safe</span>Same species, across conditions</h3>
+<p>Propionyl-CoA's share is 1.92% in shNT and 1.11% in shBCAT1 (1.73×, p = 0.0018). Ionisation efficiency is constant for a given species, so comparing its share between arms is valid — and loading-independent.</p>
+</div>
+<div class="card">
+<h3><span class="pill g">Safe</span>Order-of-magnitude framing</h3>
+<p>Propionyl-CoA is clearly a minor pool, under 2% of the measured signal and roughly 1/30th of acetyl-CoA. Even a several-fold ionisation difference would not move it into the major-species bracket. "Propionyl-CoA is a small, tightly controlled pool" is defensible.</p>
+</div>
+<div class="card bad" style="border-color:var(--miss)">
+<h3><span class="pill r">Not safe</span>Ranking different species</h3>
+<p>"3HMG-CoA is nine times more abundant than succinyl-CoA" does not follow from these data, and a metabolomics reviewer will say so. Any statement comparing two <em>different</em> species by size needs calibrated values.</p>
+</div>
+</div>
+<p class="okbox"><strong>The fix is a short email.</strong> The Snyder lab's method uses stable-isotope-dilution with [¹³C₃,¹⁵N₁] internal standards, so they almost certainly hold the concentration values behind these peak areas — the summary workbook simply exports raw areas. Ask for the internal-standard-normalised data (pmol per sample, or per mg protein) for these same runs. With those, this donut becomes a real molar composition and the species-ranking statement opens up.</p>
+</section>
+
+<section>
+<h2>Full composition</h2>
+<div class="tbl">
+<table>
+<thead><tr><th>Species</th><th>shNT % of signal</th><th>shBCAT1 % of signal</th><th>Direction</th></tr></thead>
+<tbody>
+<tr><td>Acetyl-CoA</td><td class="num">59.02 ± 4.03</td><td class="num">58.51 ± 2.42</td><td>unchanged</td></tr>
+<tr><td>3HMG-CoA</td><td class="num">26.82 ± 7.51</td><td class="num">22.49 ± 2.92</td><td>↓ slight</td></tr>
+<tr><td>Butyryl-CoA</td><td class="num">5.48 ± 1.74</td><td class="num">6.71 ± 0.98</td><td>↑ slight</td></tr>
+<tr><td>Succinyl-CoA</td><td class="num">2.95 ± 1.42</td><td class="num">4.43 ± 0.74</td><td>↑</td></tr>
+<tr><td>Malonyl-CoA</td><td class="num">1.97 ± 0.85</td><td class="num">2.76 ± 1.09</td><td>↑</td></tr>
+<tr><td><strong>Propionyl-CoA</strong></td><td class="num"><strong>1.92 ± 0.79</strong></td><td class="num"><strong>1.11 ± 0.39</strong></td><td><strong>↓ 1.73×, p = 0.0018</strong></td></tr>
+<tr><td>Glutaryl-CoA</td><td class="num">1.36 ± 0.52</td><td class="num">3.78 ± 1.65</td><td>↑</td></tr>
+<tr><td>3HB-CoA</td><td class="num">0.48 ± 0.12</td><td class="num">0.21 ± 0.05</td><td>↓</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cap">Valeryl-CoA is excluded. Its share swings from 2% to 42% across conditions in this batch — in KO-DM cells it would be the second largest species, which is not credible for a C5 acyl-CoA, and is the same channel interference flagged in the earlier audit. Including it would distort every other arc.</p>
+</section>
+
+<section>
+<h2>On presenting the isoleucine pool levels</h2>
+<p>With the lower shBCAT1 harvest now confirmed and no protein measurement available, the raw pool bars cannot be presented as a metabolic result — the y-axis would be measuring cell input as much as metabolism. Three ways forward, in the order I would try them.</p>
+<ol>
+<li><strong>Use the share version for the pool claim.</strong> Propionyl-CoA's share of the acyl-CoA pool falls 1.73× on knockdown (p = 0.0018), which is loading-independent by construction and says the same thing you want the bar chart to say. It also pairs naturally with the labelled-fraction layer, since both are ratios.</li>
+<li><strong>Request the internal-standard-normalised values.</strong> Same email as above. If the Snyder lab reports pmol per sample, you still need a cell-number or protein denominator; if they report per mg protein, the problem is solved outright.</li>
+<li><strong>Present raw, and say so in the legend.</strong> If you want the raw bars, state plainly that cell input was lower in shBCAT1 and that the pool axis is therefore not normalised to cell number. That is honest, but a reviewer will discount the panel, so it is worth doing only if the share version is also shown.</li>
+</ol>
+<p class="warnbox">One caution if you lean on composition more broadly: the propionyl-share comparison is strong for shNT vs shBCAT1 (p = 0.0018) but <strong>does not replicate cleanly across the K27M-vs-KO panels</strong> — 5.18× and 2.75× and 1.67× in three comparisons, but flat in BT245 240312 and in DMEM, and mildly reversed in HPLM (0.75×, p = 0.015). The enrichment-based result (propionyl-CoA M+3, 4 of 4 comparisons) remains the robust one for the K27M arm. Use composition for the knockdown, not as a general replacement for Figure 4B.</p>
+</section>
+
+<footer>
+<p class="meta">Shares are computed per sample as each species' summed isotopologue peak area divided by the total across the eight retained species, then averaged within group; this makes each sample self-normalising. Welch unequal-variance t-tests, uncorrected.</p>
+</footer>
+</div>

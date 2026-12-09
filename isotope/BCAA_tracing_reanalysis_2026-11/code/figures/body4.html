@@ -1,0 +1,70 @@
+<div class="wrap">
+<header>
+<h1>Pool and label along each path</h1>
+<p class="lede">shNT versus shBCAT1 in DIPGXIII, in the stacked format of your Figure 4D: bar height is total abundance normalised to the shNT mean, the solid portion is the labelled amount, and the percentage under each bar is the enrichment. Extended to every measured node in all three branches.</p>
+<p class="meta">Batch 240911 · DIPGXIII K27M-shNT vs K27M-shBCAT1 · n = 5 · error bars SEM on the total · Welch unequal-variance t-tests, uncorrected, as in Fig 4D</p>
+</header>
+
+<section>
+<div class="mapframe">
+SVGHERE
+</div>
+<div class="legend" style="margin-top:12px">
+<span><i class="sw" style="background:var(--ile);opacity:.22;border:1px solid var(--ile)"></i>total pool</span>
+<span><i class="sw" style="background:var(--ile)"></i>labelled</span>
+<span>% under each bar = enrichment of the skeleton isotopologue</span>
+<span style="color:var(--ok)">■ robust to loading</span>
+<span style="color:var(--warn)">■ reverses under CoASH normalisation</span>
+</div>
+</section>
+
+<section>
+<h2>Two decisions this figure forces</h2>
+<p>Extending the Fig 4D format along the whole path surfaces two things that the single propionyl-CoA panel hid. Both need settling before this is drawn for publication.</p>
+<div class="cards">
+<div class="card">
+<h3>1. The labelled sub-bar can no longer be 1 − M0</h3>
+<p>Fig 4D defines the labelled portion as everything that is not M0, and I reproduce its printed values exactly that way (shNT bar 1.00, labelled 0.237). That is safe for isoleucine, where M+1 is negligible — it inflates the sub-bar by only 1.05–1.10×. It is not safe anywhere else. On the same definition the valine succinyl-CoA sub-bar inflates <strong>11.4×</strong>, valine propionyl-CoA 5.3×, leucine 3HMG-CoA 3.3×. Those sub-bars would be almost entirely ¹⁵N on the CoA backbone. Every sub-bar above is the skeleton isotopologue only.</p>
+</div>
+<div class="card warn" style="border-color:var(--warn)">
+<h3>2. The abundance layer depends on a normalisation you have not declared</h3>
+<p>Free CoASH in the knockdown samples is 0.17–0.25 of shNT (p ≤ 0.0001 in all three tracer groups), and total measured acyl-CoA is 0.25–0.37. So a large part of the uniform fall in every pool is loading, not metabolism. Dividing by CoASH <em>reverses</em> six of the ten nodes: C5-acyl-CoA goes from 0.24 to 1.24, succinyl-CoA from 0.30 to 1.48, isobutyryl-CoA from 0.56 to 2.25.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>What survives either normalisation</h2>
+<p>Four results hold whether abundance is taken raw or divided by free CoA. These are the ones to build the claim on.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Node</th><th>Quantity</th><th>Raw</th><th>÷ CoASH</th><th>p (raw)</th></tr></thead>
+<tbody>
+<tr><td>Propionyl-CoA (Ile)</td><td>total pool</td><td class="num">1.00 → 0.15</td><td class="num">1.00 → 0.77</td><td class="num">0.002</td></tr>
+<tr><td>Propionyl-CoA (Ile)</td><td>labelled amount</td><td class="num">0.214 → 0.024</td><td class="num">0.215 → 0.124</td><td class="num">0.001</td></tr>
+<tr><td>3HB-CoA (Leu)</td><td>total pool</td><td class="num">1.00 → 0.11</td><td class="num">1.00 → 0.66</td><td class="num">0.001</td></tr>
+<tr><td>3HB-CoA (Leu)</td><td>labelled amount</td><td class="num">0.064 → 0.004</td><td class="num">0.063 → 0.028</td><td class="num">0.004</td></tr>
+<tr><td>HMG-CoA cytosolic (Ile)</td><td>labelled amount</td><td class="num">0.025 → 0.002</td><td class="num">0.025 → 0.008</td><td class="num">0.002</td></tr>
+<tr><td>Succinyl-CoA (Ile)</td><td>labelled amount</td><td class="num">0.034 → 0.006</td><td class="num">0.034 → 0.029</td><td class="num">0.00004</td></tr>
+</tbody>
+</table>
+</div>
+<p class="okbox"><strong>Propionyl-CoA is the only pool that falls on both normalisations, and it falls further than the loading does.</strong> That is the cleanest statement available from the abundance layer, and it is exactly the claim Figure 4B and 4D already make. The labelled-amount layer is stronger still: four nodes hold, because enrichment is loading-independent and only the total it multiplies is affected.</p>
+</section>
+
+<section>
+<h2>How I would draw it</h2>
+<ul>
+<li><strong>Keep the stacked format but add a loading row.</strong> A thin CoASH bar pair above or beside each lane makes the normalisation visible instead of implicit, and converts the obvious reviewer objection into something you have already answered.</li>
+<li><strong>Or plot the labelled amount alone.</strong> If you would rather not open the normalisation question in a main figure, drop the total and plot just the labelled portion. Four of the nodes are robust, the enrichment percentages carry the mechanism, and nothing rests on a loading assumption.</li>
+<li><strong>State the labelled definition in the legend</strong> — "labelled = M+3 (propionyl, succinyl), M+5 (C5 esters), M+4 (isobutyryl), M+2 (acetyl-derived); M+1 excluded as ¹⁵N-derived" — and note that Fig 4D's 1 − M0 definition gives the same answer there to within 10%.</li>
+<li><strong>Consider dropping the valine lane from the main figure.</strong> Its bars move but nothing that moves is valine-derived; the shaded fraction is at the noise floor at every node past the C4 ester. It reads better as evidence of absence in a supplement than as a third panel that appears to show an effect.</li>
+<li><strong>Normalise to protein or cell number if you still have the samples.</strong> That would settle the abundance layer properly. Failing that, CoASH is the accepted proxy in the acyl-CoA literature and the Snyder lab will have a view on whether it is appropriate here.</li>
+</ul>
+<p class="warnbox">One thing I cannot resolve from the data: whether the low CoASH reflects fewer cells harvested or a genuine collapse of the CoA pool under BCAT1 knockdown. Those have different implications — the first is a loading artefact, the second is a finding in its own right. Your harvest records, or a protein measurement on the same lysates, would distinguish them.</p>
+</section>
+
+<footer>
+<p class="meta">Abundance is the summed peak area across all isotopologues of each species, normalised to the shNT group mean within each tracer group; the labelled portion is that total multiplied by the skeleton-isotopologue fraction from the natural-abundance-corrected MID. The 1 − M0 reconstruction reproduces the published Fig 4D values (bars 1.00 / 0.15, labelled 0.237 / 0.024) exactly.</p>
+</footer>
+</div>

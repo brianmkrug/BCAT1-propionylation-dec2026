@@ -1,0 +1,69 @@
+<div class="wrap">
+<header>
+<h1>Propionyl-CoA abundance, raw and normalised</h1>
+<p class="lede">Every K27M-versus-KO comparison in the dataset, split by tracer so each is n = 5 vs 5. Panel A is the workbook's own Sum(Peak Area) value, untouched. Panel B divides the same numbers by the total CoA pool measured in that sample.</p>
+<p class="meta">Source: Snyder_2026summary.xlsx · Sum(Peak Area) block, sheet 240911 rows 163–237 and sheet 240312 rows 114–163 · dots are the five biological replicates</p>
+</header>
+
+<section>
+<h2>What the Sum(Peak Area) column actually is</h2>
+<p><strong>It is a plain arithmetic sum of the raw isotopologue peak areas. No normalisation of any kind.</strong> I verified this by recomputing it: for every species in both sheets, the Sum column matches a straight addition of that species' isotopologue columns from the AUC block to <strong>zero decimal places of difference</strong> — maximum absolute discrepancy 0.000000 across all 75 samples in 240911 and all 50 in 240312.</p>
+<p>The one subtlety is where the addition stops. The Sum column truncates at a species-specific isotopologue rather than adding every column present: 3HB-CoA sums M0–M4, 3HMG-CoA M0–M6, malonyl-CoA M0–M3, propionyl-CoA M0–M5, and so on. Adding the trailing columns instead changes the total by only 0.002–0.2% for the well-behaved species — immaterial. The exception is valeryl-CoA at 5.8%, which is the contaminated high-mass channel showing up again.</p>
+<div class="cards">
+<div class="card">
+<h3>"Relative abundance" is the loose sense</h3>
+<p>It means peak area is a relative measure rather than an absolute concentration — not that the values were normalised to a group, a total, or an internal standard. Nothing in the workbook is divided by anything.</p>
+</div>
+<div class="card warn" style="border-color:var(--warn)">
+<h3>So yes — it assumes equal loading</h3>
+<p>Using these values as-is assumes every sample contributed the same amount of cell material. That assumption is known to fail: cell harvest was lower for shBCAT1, and free CoASH differs significantly between genotypes in two of the eight comparisons below.</p>
+</div>
+<div class="card">
+<h3>Your recollection of the denominator is right</h3>
+<p>Panel B divides by free CoASH plus the summed peak area of all eight retained acyl-CoA species, computed per sample. One correction: <strong>valeryl-CoA is excluded</strong> from that sum, because its channel is contaminated and it would swing the denominator by up to 42% in some conditions.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="mapframe">
+SVGHERE
+</div>
+</section>
+
+<section>
+<h2>Reading the two panels together</h2>
+<p>Three comparisons hold in both panels, and they are the ones carrying the claim: <strong>DIPGXIII batch 240312 with isoleucine</strong> (11.57× raw, 7.54× normalised, p &lt; 0.0001), <strong>BT245 batch 240911 with leucine</strong> (2.59× and 2.74×, both p &lt; 0.0001), and <strong>DIPGXIII batch 240911 with leucine</strong> (4.46× and 1.77×, p = 0.0007 and 0.0001). They span both cell lines, both batches and two tracers.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>Comparison</th><th>Tracer</th><th>Raw K27M/KO</th><th>p</th><th>Normalised K27M/KO</th><th>p</th><th>Effect of normalising</th></tr></thead>
+<tbody>
+<tr><td>DIPGXIII · 240312</td><td class="num">Ile</td><td class="num">11.57</td><td class="num">0.0017</td><td class="num">7.54</td><td class="num">&lt;0.0001</td><td><span class="pill g">holds, gains significance</span></td></tr>
+<tr><td>BT245 · 240911</td><td class="num">Leu</td><td class="num">2.59</td><td class="num">&lt;0.0001</td><td class="num">2.74</td><td class="num">&lt;0.0001</td><td><span class="pill g">unchanged</span></td></tr>
+<tr><td>DIPGXIII · 240911</td><td class="num">Leu</td><td class="num">4.46</td><td class="num">0.0007</td><td class="num">1.77</td><td class="num">0.0001</td><td><span class="pill g">holds, attenuated</span></td></tr>
+<tr><td>DIPGXIII · 240312</td><td class="num">Val</td><td class="num">3.73</td><td class="num">0.155</td><td class="num">2.85</td><td class="num">0.063</td><td><span class="pill y">trend both ways</span></td></tr>
+<tr><td>BT245 · 240312</td><td class="num">Ile</td><td class="num">1.26</td><td class="num">0.151</td><td class="num">1.11</td><td class="num">0.267</td><td><span class="pill y">null both ways</span></td></tr>
+<tr><td>BT245 · 240312</td><td class="num">Val</td><td class="num">1.75</td><td class="num">0.011</td><td class="num">1.10</td><td class="num">0.398</td><td><span class="pill y">loses significance</span></td></tr>
+<tr><td>DIPGXIII · DMEM</td><td class="num">Ile</td><td class="num">1.07</td><td class="num">0.744</td><td class="num">0.92</td><td class="num">0.423</td><td><span class="pill y">null both ways</span></td></tr>
+<tr><td>DIPGXIII · HPLM</td><td class="num">Ile</td><td class="num">1.99</td><td class="num">0.0040</td><td class="num">0.75</td><td class="num">0.014</td><td><span class="pill r">reverses</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="okbox">Normalisation is not uniformly deflationary — it <em>strengthens</em> the strongest comparison. DIPGXIII 240312 isoleucine goes from p = 0.0017 raw to p &lt; 0.0001 normalised, because dividing out sample-to-sample loading variation tightens the groups even as it lowers the fold change. That is what a real effect looks like under a valid normalisation.</p>
+<p class="warnbox">Two comparisons change verdict. <strong>BT245 240312 with valine</strong> is significant raw (1.75×, p = 0.011) and null normalised (1.10×, p = 0.398) — that comparison has the second-largest loading imbalance in the set (CoASH KO/K27M = 0.32). <strong>DIPGXIII HPLM</strong> reverses outright, from 1.99× favouring K27M to 0.75× favouring KO. Both are cases where the raw difference was substantially a difference in how much material went into the vial.</p>
+</section>
+
+<section>
+<h2>Where this leaves Figure 4B</h2>
+<p>The manuscript reports propionyl-CoA as "most consistently elevated in H3K27M lines (2.6–4.5-fold)". Raw values in this dataset run 1.07× to 11.57× across eight comparisons; normalised they run 0.75× to 7.54×. The "2.6–4.5" range sits inside both, so the figure is not wrong — but the spread is wider than the stated range in either case, and three of eight comparisons do not support it.</p>
+<ul>
+<li><strong>If Figure 4B is raw and tracer-pooled</strong>, the cleanest fix is to report it tracer-matched and normalised, quoting the three comparisons that hold at p ≤ 0.0001 rather than a single averaged fold change.</li>
+<li><strong>Keep the enrichment result as the primary claim.</strong> Isoleucine-derived propionyl-CoA M+3 is higher in K27M in 4 of 4 comparisons and is immune to loading entirely, because enrichment is a within-species ratio. The abundance panel is support, not foundation.</li>
+<li><strong>Worth asking the Snyder lab</strong> whether internal-standard-normalised concentrations exist for these runs. Their method uses [¹³C₃,¹⁵N₁] standards, so the values likely do exist; per mg protein would settle both the loading question and the species-ranking question at once.</li>
+</ul>
+</section>
+
+<footer>
+<p class="meta">Panel A values are read directly from the Sum(Peak Area), Relative Abundance (AUC) block. Panel B divides each by that sample's total CoA, defined as free CoASH plus the summed isotopologue peak area of acetyl-, 3HMG-, butyryl-, succinyl-, malonyl-, propionyl-, glutaryl- and 3HB-CoA; valeryl-CoA is excluded as a contaminated channel. Replicate-level values are in data/derived/propionyl_bars_data.csv.</p>
+</footer>
+</div>

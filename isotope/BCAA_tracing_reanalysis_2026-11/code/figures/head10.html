@@ -1,0 +1,182 @@
+<title>shBCAT1 Normalisation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column; branch map scrolls sideways in its own frame */
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --fg:#1d2420; --muted:#5d6862; --line:#d5dbd7; --band:#eef1ee;
+  --ile:#2e86c1; --val:#7d3c98; --leu:#1e8449; --warn:#b9770e; --miss:#c0392b; --ok:#1e8449;
+  --n1:#b9c2bd; --n2:#cdd4d0; --n3:#9faaa4; --n4:#dde2df; --n5:#8b968f;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1b211e; --fg:#e4e9e6; --muted:#9aa59f; --line:#323b36; --band:#1a201d;
+  --ile:#5dade2; --val:#bb8fce; --leu:#52be80; --warn:#f0b041; --miss:#ec7063; --ok:#52be80;
+  --n1:#49544e; --n2:#3a443f; --n3:#5a665f; --n4:#2f3835; --n5:#6c7971; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1b211e; --fg:#e4e9e6; --muted:#9aa59f; --line:#323b36; --band:#1a201d;
+  --ile:#5dade2; --val:#bb8fce; --leu:#52be80; --warn:#f0b041; --miss:#ec7063; --ok:#52be80;
+  --n1:#49544e; --n2:#3a443f; --n3:#5a665f; --n4:#2f3835; --n5:#6c7971; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:grid;gap:36px}
+h1{font-family:var(--display);font-weight:650;font-size:2rem;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:650;font-size:1.3rem;margin:0;text-wrap:balance}
+h3{margin:0;font-size:15px;font-weight:600}
+p{margin:0;max-width:74ch}
+section{display:grid;gap:14px}
+.lede{color:var(--muted);margin-top:8px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em;margin-top:12px}
+.mapframe{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.mapframe svg{display:block;min-width:1060px;width:100%;height:auto}
+svg .band{fill:var(--band)}
+svg .lane{font-family:var(--display);font-weight:650;font-size:17px;fill:var(--fg)}
+svg .t-ile{fill:var(--ile)} svg .t-val{fill:var(--val)} svg .t-leu{fill:var(--leu)}
+svg .lanesub{font-family:var(--mono);font-size:11px;font-weight:400;fill:var(--muted)}
+svg .nname{font-family:var(--body);font-weight:600;font-size:12.5px;fill:var(--fg)}
+svg .niso{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+svg .nnote{font-family:var(--body);font-size:10px;fill:var(--muted)}
+svg .bar-ile{fill:var(--ile)} svg .bar-val{fill:var(--val)} svg .bar-leu{fill:var(--leu)}
+svg .kd{fill:none;stroke-width:1.8}
+svg .bar-ile.kd{stroke:var(--ile)} svg .bar-val.kd{stroke:var(--val)} svg .bar-leu.kd{stroke:var(--leu)}
+svg .ebar{stroke:var(--muted);stroke-width:1}
+svg .bval{font-family:var(--mono);font-size:9.5px;text-anchor:middle;fill:var(--fg)}
+svg .bval.nd{fill:var(--muted)}
+svg .pct{font-family:var(--mono);font-size:11.5px;font-weight:500;text-anchor:middle;fill:var(--fg)}
+svg .pct.nd{fill:var(--muted);font-weight:400}
+svg .sig{font-family:var(--mono);font-size:9.5px;text-anchor:middle;fill:var(--muted)}
+svg .axis{stroke:var(--line);stroke-width:1.2}
+svg .noise{stroke:var(--warn);stroke-width:1;stroke-dasharray:3 4;opacity:.85}
+svg .arr{stroke:var(--muted);stroke-width:1.3;fill:none}
+svg .arr.bad{stroke:var(--miss);opacity:.75}
+svg .ahead{fill:var(--muted)} svg .aheadb{fill:var(--miss)}
+svg .enz{font-family:var(--body);font-size:10px;fill:var(--muted);font-style:italic;text-anchor:middle}
+svg .nd-txt{font-family:var(--mono);font-size:10px;fill:var(--miss)}
+svg .ndbox{fill:none;stroke:var(--miss);stroke-width:1.4;stroke-dasharray:4 3;opacity:.6}
+svg .grad{fill:none;stroke:var(--ile);stroke-width:1.4;opacity:.35;stroke-dasharray:2 3}
+svg .gradlab{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ile);text-anchor:middle}
+svg .gradnote{font-family:var(--body);font-size:10.5px;fill:var(--muted)}
+svg .keyfig{font-family:var(--body);font-size:12px;font-weight:600;fill:var(--fg)}
+svg .keyfig2{font-family:var(--mono);font-size:10.5px;fill:var(--fg)}
+svg .keyfig2.dim{fill:var(--muted)}
+svg .keyfig3{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:14px;display:inline-block;background:var(--muted)}
+.sw.hollow{background:none;border:1.8px solid var(--muted)}
+.cap{font-size:12.5px;color:var(--muted);max-width:86ch}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:680px}
+th,td{padding:7px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:1px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.g{color:var(--ok)}.r{color:var(--miss)}.y{color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:15px 17px;display:grid;gap:8px;align-content:start;min-width:0}
+.card p{font-size:13.5px}
+.warnbox{border-left:3px solid var(--warn);padding:7px 0 7px 14px;font-size:14px;max-width:76ch}
+.okbox{border-left:3px solid var(--ok);padding:7px 0 7px 14px;font-size:14px;max-width:76ch}
+ol,ul{margin:0;padding-left:20px;display:grid;gap:7px;max-width:78ch}
+code{font-family:var(--mono);font-size:.9em}
+footer{border-top:1px solid var(--line);padding-top:14px}
+
+svg .tot-ile{fill:var(--ile);opacity:.22} svg .tot-val{fill:var(--val);opacity:.22} svg .tot-leu{fill:var(--leu);opacity:.22}
+svg .lab-ile{fill:var(--ile)} svg .lab-val{fill:var(--val)} svg .lab-leu{fill:var(--leu)}
+svg .outl-ile{fill:none;stroke:var(--ile);stroke-width:1.2} svg .outl-val{fill:none;stroke:var(--val);stroke-width:1.2} svg .outl-leu{fill:none;stroke:var(--leu);stroke-width:1.2}
+svg .xlab{font-family:var(--mono);font-size:9px;text-anchor:middle;fill:var(--muted)}
+svg .frac{font-family:var(--mono);font-size:8.8px;font-weight:500;text-anchor:middle;fill:var(--fg)}
+svg .pv{font-family:var(--mono);font-size:9.5px;fill:var(--muted)}
+svg .tag{font-family:var(--body);font-size:9.5px;font-weight:600}
+svg .tag.ok{fill:var(--ok)} svg .tag.warn{fill:var(--warn)} svg .tag.ns{fill:var(--muted);font-weight:400}
+
+svg .sl0{fill:var(--n1)} svg .sl1{fill:var(--n2)} svg .sl2{fill:var(--n3)} svg .sl3{fill:var(--n4)} svg .sl4{fill:var(--n5)}
+svg .sl-hero{fill:var(--ile);stroke:var(--surface);stroke-width:1.5}
+svg .dtitle{font-family:var(--display);font-weight:650;font-size:16px;fill:var(--fg);text-anchor:middle}
+svg .dsub{font-family:var(--mono);font-size:10.5px;fill:var(--muted);text-anchor:middle}
+svg .dcen{font-family:var(--display);font-weight:650;font-size:22px;fill:var(--ile);text-anchor:middle}
+svg .dcenlab{font-family:var(--mono);font-size:9.5px;fill:var(--muted);text-anchor:middle}
+svg .dlab{font-family:var(--body);font-size:10.5px;fill:var(--muted)}
+svg .dlab.hero{fill:var(--ile);font-weight:600}
+svg .lead{stroke:var(--ile);stroke-width:1.2}
+
+svg .tot{fill:var(--ile);opacity:.22}
+svg .lab{fill:var(--ile)}
+svg .outl{fill:none;stroke:var(--ile);stroke-width:1.3}
+svg .sl-coash{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 2}
+svg .dlab.coash{fill:var(--muted);font-style:italic}
+
+svg .bar{stroke:var(--ile);stroke-width:1.3}
+svg .bar.k{fill:var(--ile);fill-opacity:.30}
+svg .bar.o{fill:none}
+svg .dot{stroke:var(--surface);stroke-width:.6}
+svg .dot.k{fill:var(--ile)} svg .dot.o{fill:var(--muted)}
+svg .ytick{font-family:var(--mono);font-size:8px;fill:var(--muted);text-anchor:end}
+svg .unit{font-family:var(--mono);font-size:8.5px;fill:var(--muted);text-anchor:end}
+svg .fc{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--fg);text-anchor:middle}
+svg .pv{font-family:var(--mono);font-size:8.5px;fill:var(--muted);text-anchor:middle}
+svg .pv.sig{fill:var(--ok);font-weight:500}
+svg .ctx{font-family:var(--body);font-size:10.5px;font-weight:600;fill:var(--fg);text-anchor:middle}
+svg .ctx2{font-family:var(--body);font-size:9.5px;fill:var(--muted);text-anchor:middle}
+svg .trc{font-family:var(--mono);font-size:9px;fill:var(--ile);text-anchor:middle}
+svg .sec{font-family:var(--display);font-weight:650;font-size:16px;fill:var(--fg)}
+svg .secsub{font-family:var(--mono);font-size:10.5px;font-weight:400;fill:var(--muted)}
+svg .foot{font-family:var(--body);font-size:10px;fill:var(--muted)}
+
+svg .mt{font-family:var(--body);font-size:10px;font-weight:600;fill:var(--fg);text-anchor:middle}
+svg .fc{font-family:var(--mono);font-size:10.5px;font-weight:500;text-anchor:middle}
+svg .fc.up{fill:var(--ok)} svg .fc.dn{fill:var(--miss)} svg .fc.ns{fill:var(--muted)}
+svg .dbtitle{font-family:var(--display);font-weight:650;font-size:13px;fill:var(--fg);text-anchor:middle}
+svg .dblab{font-family:var(--body);font-size:9.5px;fill:var(--fg);text-anchor:end}
+svg .dbline{stroke:var(--muted);stroke-width:1.4;opacity:.55}
+svg .dbraw{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+svg .dbnrm{fill:var(--muted);opacity:.45}
+svg .dbnrm.sig{fill:var(--ile);opacity:1}
+svg .zero{stroke:var(--line);stroke-width:1.2}
+svg .dbtick{font-family:var(--mono);font-size:8.5px;fill:var(--muted);text-anchor:middle}
+svg .dbaxis{font-family:var(--body);font-size:9.5px;fill:var(--muted);text-anchor:middle}
+svg .lg{font-family:var(--body);font-size:9.5px;fill:var(--muted)}
+</style>
+<style>
+svg .ctxl{font-family:var(--body);font-size:12px;font-weight:600;fill:var(--fg)}
+svg .ctxl2{font-family:var(--body);font-size:10.5px;fill:var(--muted)}
+svg .grid{stroke:var(--line);stroke-width:.7;opacity:.55}
+svg .dbnum{font-family:var(--mono);font-size:9.5px;fill:var(--fg);text-anchor:end}
+svg .dbnum.dim{fill:var(--muted)}
+svg .colh{font-family:var(--mono);font-size:8.5px;fill:var(--muted);text-anchor:end;text-transform:uppercase;letter-spacing:.06em}
+svg .dbline{stroke:var(--muted);stroke-width:1.3;opacity:.45}
+svg .dbline.flip{stroke:var(--warn);stroke-width:1.6;opacity:.8}
+svg .pooledmark{fill:var(--muted);opacity:.5}
+svg .pooledmark.sig{fill:var(--fg);opacity:.85}
+svg .tdot{stroke:var(--surface);stroke-width:1.1;fill-opacity:.22}
+svg .tdot.sig{fill-opacity:1}
+svg .tdot.t-ile{fill:var(--ile);stroke:var(--ile);stroke-opacity:.6}
+svg .tdot.t-val{fill:var(--val);stroke:var(--val);stroke-opacity:.6}
+svg .tdot.t-leu{fill:var(--leu);stroke:var(--leu);stroke-opacity:.6}
+svg .tdot.sig.t-ile{stroke:var(--surface);stroke-opacity:1}
+svg .tdot.sig.t-val{stroke:var(--surface);stroke-opacity:1}
+svg .tdot.sig.t-leu{stroke:var(--surface);stroke-opacity:1}
+svg .tdotl{font-family:var(--mono);font-size:7.5px;font-weight:500;text-anchor:middle;fill:var(--fg)}
+svg .tdotl.sig{fill:var(--surface);font-weight:600}
+svg .bar.k{fill:var(--ile);fill-opacity:.32;stroke:var(--ile);stroke-width:1.2}
+svg .bar.o{fill:none;stroke:var(--ile);stroke-width:1.2;stroke-dasharray:3 2}
+svg .dot.k{fill:var(--ile);fill-opacity:.85} svg .dot.o{fill:var(--muted);fill-opacity:.85}
+svg .dot.nt{fill:var(--fg);fill-opacity:.55} svg .dot.kd{fill:var(--muted);fill-opacity:.8}
+svg .xlab{font-size:8.5px}
+svg .tot-ile.kd,svg .tot-val.kd,svg .tot-leu.kd{opacity:.11}
+svg .outl-ile.kd,svg .outl-val.kd,svg .outl-leu.kd{stroke-dasharray:3.5 2.5}
+svg .bval{font-size:9px;fill:var(--fg)}
+svg .frac{font-family:var(--mono);font-size:9.5px;text-anchor:middle;fill:var(--fg)}
+svg .pvin{font-family:var(--mono);font-size:8.5px;fill:var(--muted)}
+svg .fc{font-size:10px}
+svg .nname{font-size:12px;text-anchor:middle}
+svg .niso{font-size:9.5px;text-anchor:middle}
+svg .tag{font-size:9px}
+</style>
+<style>
+svg .callrule{stroke-width:2.5;opacity:.75}
+svg .callrule.ile{stroke:var(--ile)} svg .callrule.val{stroke:var(--val)} svg .callrule.leu{stroke:var(--leu)}
+svg .callt{font-family:var(--body);font-size:11.5px;font-weight:600;fill:var(--fg)}
+svg .callb{font-family:var(--body);font-size:10.5px;fill:var(--muted)}
+</style>

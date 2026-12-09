@@ -1,0 +1,79 @@
+# Findings from the Nov 2026 re-analysis
+
+## Verification
+
+Independent natural-abundance correction from raw AUC reproduces the lab-supplied enrichment:
+Pearson r = 0.941 over 4,025 values, median |difference| 0.09 pp (240911), 0.33 pp (240312).
+The unlabelled-control MIDs are internally consistent across batches and lines — propionyl,
+succinyl and acetyl-CoA all give M0 ≈ 73, M1 ≈ 21, M2 ≈ 4–5%, as a 21-carbon CoA thioester
+should. **The published Figure 4C/4D/4E/S4B values stand.**
+
+## M+1 is tracer nitrogen, not BCAA carbon
+
+Four independent lines of evidence:
+
+1. **Perfect correspondence with ¹⁵N content.** Across the 19 BCAT1-intact conditions in both
+   batches, every ¹⁵N-containing condition exceeds every ¹³C-only condition with no overlap
+   (2.17–9.83% vs 0.25–1.01%, Welch p = 1.4e-4). The ¹³C-only isoleucine tracer is
+   indistinguishable from unlabelled controls.
+2. **One shared source.** M+1 in six chemically unrelated species is predicted by acetyl-CoA
+   M+1 at r = 0.93–0.97 across 22 conditions, and each species sits at a fixed fraction of
+   acetyl-CoA's value (3HMG 0.87, succinyl 0.64, glutaryl 0.65, butyryl 0.63, propionyl 0.50,
+   malonyl 0.46; CV 0.21–0.39).
+3. **Not skeleton carbon.** It appears in propionyl-CoA with the leucine tracer and in
+   glutaryl-CoA with all tracers — species that cannot receive a single carbon from those
+   amino acids by any route.
+4. **BCAT1-dependent, as transamination should be.** Leucine M+1 falls 65% on knockdown
+   (7.03 → 2.46%, p = 0.016), valine 88% (3.70 → 0.44%, p = 0.016).
+
+Route: BCAT1 moves the amino nitrogen to α-ketoglutarate → glutamate → (PSAT1) serine →
+cysteine → the cysteamine arm of newly synthesised CoA. The Frey method quantifies on the
+[M−507+H]⁺ product ion, which retains that nitrogen.
+
+**Actions:** exclude M+1 from all pathway claims; correct the Methods to
+"L-Valine (¹³C₅, 99%; ¹⁵N, 99%)" with catalogue numbers CLM-2248 and CNLM-442. ¹³C₁ and ¹⁵N₁
+differ by 6.32 mDa and the method resolves them on the product ion, so the Snyder lab could
+re-extract at both masses and turn this channel into a nitrogen-transfer readout.
+
+## The isoleucine result
+
+**K27M vs KO, enrichment (loading-independent), 4 of 4 comparisons:**
+propionyl-CoA M+3 fold change 1.47 / 1.66 / 2.27 / 4.12, all q ≤ 0.001;
+succinyl-CoA M+3 2.70 / 3.28 / 3.42 / 5.70, q 0.001–0.033.
+
+**K27M raises the converted fraction, not only the pool.** Per-replicate succinyl ÷ propionyl:
+BT245 0.262 vs 0.103 (2.53×), DIPGXIII 0.158 vs 0.069 (2.30×), DMEM 0.149 vs 0.078 (1.90×);
+Fisher combined p = 1.1e-4.
+
+**BCAT1 knockdown produces a downstream gradient:** 97 → 74 → 56 → 25% retained along
+C5 → propionyl → succinyl → cytosolic HMG. Leucine does the same (101 → 66 → 44%).
+
+**HPLM is the cleanest demonstration.** Entry enrichment identical (C5 M+5 15.78% vs 15.77%,
+p = 0.98) while propionyl-CoA enrichment differs 4.1× (7.04% vs 1.71%, p = 3e-5). Identical
+input, divergent output — no ceiling argument needed.
+
+## Corrections to earlier interpretations made during this session
+
+- **"Propionyl-CoA is retained rather than converted"** needs softening. From shNT alone the
+  succinyl ÷ propionyl ratio of 0.16 looked like a block on anaplerosis; with the KO arm it is
+  ~2× higher in K27M. K27M raises flux through the whole propiogenic arm. Most labelled
+  propionyl-CoA still does not convert (74–85%), but not because conversion is blocked.
+- **The valine block is genotype-independent.** DIPGXIII KO takes in twice as much valine
+  (isobutyryl M+4 16.6% vs 7.5%) and still nothing reaches propionyl-CoA. ALDH6A1 insufficiency
+  is a property of the lines, not a K27M mechanism — do not write it as one.
+- **The C5 node is not where K27M acts.** On lab-supplied values the C5 ester differs by only
+  1.15× in both lines while propionyl-CoA rises 1.38–2.18×. An earlier claim that BT245 behaved
+  differently came from the unreliable 240312 valeryl correction.
+- **M+1 is not an oxidation readout.** An earlier suggestion that isoleucine's low M+1 shows its
+  carbon escaping oxidation to CO₂ rested on the wrong valine tracer spec and is withdrawn.
+- **Loading differs in 2 of 8, not 4 of 6.** The larger figure came from pooling tracer groups
+  with an unbalanced unlabelled arm; all comparisons are now 5 vs 5 within a single tracer.
+
+## Open question for Figure 4B
+
+Propionyl-CoA abundance, tracer-matched and total-CoA-normalised, is elevated in K27M in three
+comparisons at p ≤ 0.0001 (7.40×, 2.73×, 1.77×) spanning both lines, both batches and two
+tracers, plus one trend (2.84×, p = 0.060). Three comparisons are null and HPLM reverses.
+The manuscript's current "2.6–4.5 fold" comes from raw peak areas; normalised values run
+1.77–7.40×. Worth confirming with the Snyder lab whether Figure 4B is tracer-matched and
+loading-normalised.
